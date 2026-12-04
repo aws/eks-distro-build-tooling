@@ -1,3 +1,9 @@
 
 amazon-linux-repo-cdn.noarch
+elfutils-debuginfod-client.x86_64
+elfutils-default-yama-scope.noarch
+elfutils-libelf.x86_64
+elfutils-libs.x86_64
+libgcc.x86_64
+libstdc++.x86_64
 system-release.noarch
