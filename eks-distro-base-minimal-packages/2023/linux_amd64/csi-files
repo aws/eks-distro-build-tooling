@@ -670,7 +670,7 @@
 -rwxr-xr-x    24KiB /usr/lib64/libkeyutils.so.1.10
 -rwxr-xr-x   106KiB /usr/lib64/libkmod.so.2.3.7
 -rwxr-xr-x    48KiB /usr/lib64/libkrad.so.0.0
--rwxr-xr-x   890KiB /usr/lib64/libkrb5.so.3.3
+-rwxr-xr-x   894KiB /usr/lib64/libkrb5.so.3.3
 -rwxr-xr-x    65KiB /usr/lib64/libkrb5support.so.0.1
 -rwxr-xr-x    74KiB /usr/lib64/liblber-2.4.so.2.11.5
 -rwxr-xr-x   358KiB /usr/lib64/libldap_r-2.4.so.2.11.5
@@ -750,7 +750,7 @@
 -rwxr-xr-x    28KiB /usr/lib64/libverto.so.1.0.0
 -rwxr-xr-x   1.6MiB /usr/lib64/libxml2.so.2.10.4
 -rwxr-xr-x   105KiB /usr/lib64/libz.so.1.2.11
--rwxr-xr-x   762KiB /usr/lib64/libzstd.so.1.5.5
+-rwxr-xr-x   785KiB /usr/lib64/libzstd.so.1.5.7
 -rwxr-xr-x   138KiB /usr/lib64/ossl-modules/legacy.so
 -rw-r--r--    14KiB /usr/lib64/python3.9/LICENSE.txt
 -rw-r--r--   5.1KiB /usr/lib64/python3.9/__future__.py
@@ -900,7 +900,7 @@
 -rw-r--r--   2.8KiB /usr/lib64/python3.9/__pycache__/crypt.cpython-39.opt-2.pyc
 -rw-r--r--   3.5KiB /usr/lib64/python3.9/__pycache__/crypt.cpython-39.pyc
 -rw-r--r--    12KiB /usr/lib64/python3.9/__pycache__/csv.cpython-39.opt-1.pyc
--rw-r--r--   9.6KiB /usr/lib64/python3.9/__pycache__/csv.cpython-39.opt-2.pyc
+-rw-r--r--    10KiB /usr/lib64/python3.9/__pycache__/csv.cpython-39.opt-2.pyc
 -rw-r--r--    12KiB /usr/lib64/python3.9/__pycache__/csv.cpython-39.pyc
 -rw-r--r--    23KiB /usr/lib64/python3.9/__pycache__/dataclasses.cpython-39.opt-1.pyc
 -rw-r--r--    20KiB /usr/lib64/python3.9/__pycache__/dataclasses.cpython-39.opt-2.pyc
@@ -1112,9 +1112,9 @@
 -rw-r--r--   5.7KiB /usr/lib64/python3.9/__pycache__/rlcompleter.cpython-39.opt-1.pyc
 -rw-r--r--   3.1KiB /usr/lib64/python3.9/__pycache__/rlcompleter.cpython-39.opt-2.pyc
 -rw-r--r--   5.7KiB /usr/lib64/python3.9/__pycache__/rlcompleter.cpython-39.pyc
--rw-r--r--   9.2KiB /usr/lib64/python3.9/__pycache__/runpy.cpython-39.opt-1.pyc
--rw-r--r--   6.8KiB /usr/lib64/python3.9/__pycache__/runpy.cpython-39.opt-2.pyc
--rw-r--r--   9.2KiB /usr/lib64/python3.9/__pycache__/runpy.cpython-39.pyc
+-rw-r--r--   9.7KiB /usr/lib64/python3.9/__pycache__/runpy.cpython-39.opt-1.pyc
+-rw-r--r--   7.2KiB /usr/lib64/python3.9/__pycache__/runpy.cpython-39.opt-2.pyc
+-rw-r--r--   9.7KiB /usr/lib64/python3.9/__pycache__/runpy.cpython-39.pyc
 -rw-r--r--   6.5KiB /usr/lib64/python3.9/__pycache__/sched.cpython-39.opt-1.pyc
 -rw-r--r--   3.6KiB /usr/lib64/python3.9/__pycache__/sched.cpython-39.opt-2.pyc
 -rw-r--r--   6.5KiB /usr/lib64/python3.9/__pycache__/sched.cpython-39.pyc
@@ -1175,9 +1175,9 @@
 -rw-r--r--   7.0KiB /usr/lib64/python3.9/__pycache__/string.cpython-39.opt-1.pyc
 -rw-r--r--   6.0KiB /usr/lib64/python3.9/__pycache__/string.cpython-39.opt-2.pyc
 -rw-r--r--   7.0KiB /usr/lib64/python3.9/__pycache__/string.cpython-39.pyc
--rw-r--r--   9.8KiB /usr/lib64/python3.9/__pycache__/stringprep.cpython-39.opt-1.pyc
--rw-r--r--   9.5KiB /usr/lib64/python3.9/__pycache__/stringprep.cpython-39.opt-2.pyc
--rw-r--r--   9.8KiB /usr/lib64/python3.9/__pycache__/stringprep.cpython-39.pyc
+-rw-r--r--    22KiB /usr/lib64/python3.9/__pycache__/stringprep.cpython-39.opt-1.pyc
+-rw-r--r--    22KiB /usr/lib64/python3.9/__pycache__/stringprep.cpython-39.opt-2.pyc
+-rw-r--r--    22KiB /usr/lib64/python3.9/__pycache__/stringprep.cpython-39.pyc
 -rw-r--r--     306B /usr/lib64/python3.9/__pycache__/struct.cpython-39.opt-1.pyc
 -rw-r--r--     306B /usr/lib64/python3.9/__pycache__/struct.cpython-39.opt-2.pyc
 -rw-r--r--     306B /usr/lib64/python3.9/__pycache__/struct.cpython-39.pyc
@@ -1269,7 +1269,7 @@
 -rw-r--r--   4.7KiB /usr/lib64/python3.9/__pycache__/zipapp.cpython-39.opt-2.pyc
 -rw-r--r--   5.9KiB /usr/lib64/python3.9/__pycache__/zipapp.cpython-39.pyc
 -rw-r--r--    59KiB /usr/lib64/python3.9/__pycache__/zipfile.cpython-39.opt-1.pyc
--rw-r--r--    50KiB /usr/lib64/python3.9/__pycache__/zipfile.cpython-39.opt-2.pyc
+-rw-r--r--    51KiB /usr/lib64/python3.9/__pycache__/zipfile.cpython-39.opt-2.pyc
 -rw-r--r--    59KiB /usr/lib64/python3.9/__pycache__/zipfile.cpython-39.pyc
 -rw-r--r--    17KiB /usr/lib64/python3.9/__pycache__/zipimport.cpython-39.opt-1.pyc
 -rw-r--r--    14KiB /usr/lib64/python3.9/__pycache__/zipimport.cpython-39.opt-2.pyc
@@ -1469,7 +1469,7 @@
 -rw-r--r--   8.5KiB /usr/lib64/python3.9/copy.py
 -rw-r--r--   7.2KiB /usr/lib64/python3.9/copyreg.py
 -rw-r--r--   3.8KiB /usr/lib64/python3.9/crypt.py
--rw-r--r--    16KiB /usr/lib64/python3.9/csv.py
+-rw-r--r--    17KiB /usr/lib64/python3.9/csv.py
 -rw-r--r--    18KiB /usr/lib64/python3.9/ctypes/__init__.py
 -rw-r--r--    17KiB /usr/lib64/python3.9/ctypes/__pycache__/__init__.cpython-39.opt-1.pyc
 -rw-r--r--    14KiB /usr/lib64/python3.9/ctypes/__pycache__/__init__.cpython-39.opt-2.pyc
@@ -2309,7 +2309,7 @@
 -rwxr-xr-x    25KiB /usr/lib64/python3.9/lib-dynload/_curses_panel.cpython-39-x86_64-linux-gnu.so
 -rwxr-xr-x   126KiB /usr/lib64/python3.9/lib-dynload/_datetime.cpython-39-x86_64-linux-gnu.so
 -rwxr-xr-x    25KiB /usr/lib64/python3.9/lib-dynload/_dbm.cpython-39-x86_64-linux-gnu.so
--rwxr-xr-x   310KiB /usr/lib64/python3.9/lib-dynload/_decimal.cpython-39-x86_64-linux-gnu.so
+-rwxr-xr-x   314KiB /usr/lib64/python3.9/lib-dynload/_decimal.cpython-39-x86_64-linux-gnu.so
 -rwxr-xr-x    82KiB /usr/lib64/python3.9/lib-dynload/_elementtree.cpython-39-x86_64-linux-gnu.so
 -rwxr-xr-x    29KiB /usr/lib64/python3.9/lib-dynload/_gdbm.cpython-39-x86_64-linux-gnu.so
 -rwxr-xr-x    72KiB /usr/lib64/python3.9/lib-dynload/_hashlib.cpython-39-x86_64-linux-gnu.so
@@ -2798,7 +2798,7 @@
 -rw-r--r--    16KiB /usr/lib64/python3.9/re.py
 -rw-r--r--   5.2KiB /usr/lib64/python3.9/reprlib.py
 -rw-r--r--   7.5KiB /usr/lib64/python3.9/rlcompleter.py
--rw-r--r--    13KiB /usr/lib64/python3.9/runpy.py
+-rw-r--r--    14KiB /usr/lib64/python3.9/runpy.py
 -rw-r--r--   6.3KiB /usr/lib64/python3.9/sched.py
 -rw-r--r--   2.0KiB /usr/lib64/python3.9/secrets.py
 -rw-r--r--    20KiB /usr/lib64/python3.9/selectors.py
@@ -2832,7 +2832,7 @@
 -rw-r--r--   5.4KiB /usr/lib64/python3.9/stat.py
 -rw-r--r--    38KiB /usr/lib64/python3.9/statistics.py
 -rw-r--r--    11KiB /usr/lib64/python3.9/string.py
--rw-r--r--    13KiB /usr/lib64/python3.9/stringprep.py
+-rw-r--r--    25KiB /usr/lib64/python3.9/stringprep.py
 -rw-r--r--     257B /usr/lib64/python3.9/struct.py
 -rw-r--r--    82KiB /usr/lib64/python3.9/subprocess.py
 -rw-r--r--    18KiB /usr/lib64/python3.9/sunau.py
@@ -2840,7 +2840,7 @@
 -rw-r--r--   7.8KiB /usr/lib64/python3.9/symtable.py
 -rw-r--r--    25KiB /usr/lib64/python3.9/sysconfig.py
 -rwxr-xr-x    12KiB /usr/lib64/python3.9/tabnanny.py
--rwxr-xr-x   110KiB /usr/lib64/python3.9/tarfile.py
+-rwxr-xr-x   111KiB /usr/lib64/python3.9/tarfile.py
 -rw-r--r--    23KiB /usr/lib64/python3.9/telnetlib.py
 -rw-r--r--    28KiB /usr/lib64/python3.9/tempfile.py
 -rw-r--r--    19KiB /usr/lib64/python3.9/textwrap.py
@@ -2917,9 +2917,9 @@
 -rw-r--r--    36KiB /usr/lib64/python3.9/urllib/__pycache__/parse.cpython-39.opt-1.pyc
 -rw-r--r--    25KiB /usr/lib64/python3.9/urllib/__pycache__/parse.cpython-39.opt-2.pyc
 -rw-r--r--    36KiB /usr/lib64/python3.9/urllib/__pycache__/parse.cpython-39.pyc
--rw-r--r--    71KiB /usr/lib64/python3.9/urllib/__pycache__/request.cpython-39.opt-1.pyc
--rw-r--r--    59KiB /usr/lib64/python3.9/urllib/__pycache__/request.cpython-39.opt-2.pyc
--rw-r--r--    71KiB /usr/lib64/python3.9/urllib/__pycache__/request.cpython-39.pyc
+-rw-r--r--    72KiB /usr/lib64/python3.9/urllib/__pycache__/request.cpython-39.opt-1.pyc
+-rw-r--r--    60KiB /usr/lib64/python3.9/urllib/__pycache__/request.cpython-39.opt-2.pyc
+-rw-r--r--    72KiB /usr/lib64/python3.9/urllib/__pycache__/request.cpython-39.pyc
 -rw-r--r--   3.4KiB /usr/lib64/python3.9/urllib/__pycache__/response.cpython-39.opt-1.pyc
 -rw-r--r--   2.9KiB /usr/lib64/python3.9/urllib/__pycache__/response.cpython-39.opt-2.pyc
 -rw-r--r--   3.4KiB /usr/lib64/python3.9/urllib/__pycache__/response.cpython-39.pyc
@@ -3075,7 +3075,7 @@
 -rw-r--r--    49KiB /usr/lib64/python3.9/xmlrpc/client.py
 -rw-r--r--    36KiB /usr/lib64/python3.9/xmlrpc/server.py
 -rw-r--r--   7.4KiB /usr/lib64/python3.9/zipapp.py
--rw-r--r--    87KiB /usr/lib64/python3.9/zipfile.py
+-rw-r--r--    89KiB /usr/lib64/python3.9/zipfile.py
 -rw-r--r--    31KiB /usr/lib64/python3.9/zipimport.py
 -rw-r--r--     703B /usr/lib64/python3.9/zoneinfo/__init__.py
 -rw-r--r--     811B /usr/lib64/python3.9/zoneinfo/__pycache__/__init__.cpython-39.opt-1.pyc
@@ -6141,7 +6141,7 @@
 -rw-r--r--       0B /var/lib/nfs/etab
 -rw-r--r--       0B /var/lib/nfs/rmtab
 -rw-r--r--       0B /var/lib/rpm/.rpm.lock
--rw-r--r--   3.5MiB /var/lib/rpm/rpmdb.sqlite
+-rw-r--r--   3.4MiB /var/lib/rpm/rpmdb.sqlite
 -rw-r--r--    32KiB /var/lib/rpm/rpmdb.sqlite-shm
 -rw-r--r--       0B /var/lib/rpm/rpmdb.sqlite-wal
 -rw-r--r--       0B /var/log/lastlog
@@ -6577,7 +6577,7 @@ lrwxrwxrwx      23B /usr/lib64/libverto-libev.so.1 libverto-libev.so.1.0.0
 lrwxrwxrwx      17B /usr/lib64/libverto.so.1 libverto.so.1.0.0
 lrwxrwxrwx      17B /usr/lib64/libxml2.so.2 libxml2.so.2.10.4
 lrwxrwxrwx      14B /usr/lib64/libz.so.1 libz.so.1.2.11
-lrwxrwxrwx      16B /usr/lib64/libzstd.so.1 libzstd.so.1.5.5
+lrwxrwxrwx      16B /usr/lib64/libzstd.so.1 libzstd.so.1.5.7
 lrwxrwxrwx      15B /usr/lib64/p11-kit-proxy.so libp11-kit.so.0
 lrwxrwxrwx      21B /usr/lib64/sasl2/libanonymous.so libanonymous.so.3.0.0
 lrwxrwxrwx      21B /usr/lib64/sasl2/libanonymous.so.3 libanonymous.so.3.0.0
