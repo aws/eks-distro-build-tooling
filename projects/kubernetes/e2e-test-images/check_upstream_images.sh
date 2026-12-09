@@ -35,7 +35,7 @@ FOUND=""
 for branch in ${BRANCHES} master; do
   MANIFEST=$(curl -sSfL "${RAW}/kubernetes/kubernetes/${branch}/test/utils/image/manifest.go")
   for name in ${IMAGE_NAMES}; do
-    TAGS=$(echo "${MANIFEST}" | sed -nE "s/.*Config\{list\.PromoterE2eRegistry, \"${name}\", \"([^\"]+)\"\}.*/\1/p")
+    TAGS=$(echo "${MANIFEST}" | sed -nE "s#.*Config\{list\.PromoterE2eRegistry, \"${name}\", \"([^\"]+)\"\}.*#\1#p")
     if [ -z "${TAGS}" ]; then
       echo "${branch} test/utils/image/manifest.go has no ${name} image"
       exit 1

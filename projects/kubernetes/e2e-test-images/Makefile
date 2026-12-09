@@ -1,6 +1,6 @@
 # Rebuilds the upstream kubernetes e2e test images listed in IMAGES without known CVEs.
 # `make release` rebuilds a tag only when its build inputs change or the published image has a fixable vulnerability.
-IMAGE_REPO?=public.ecr.aws/eks-distro-build-tooling
+IMAGE_REPO?=public.ecr.aws/eks-distro-build-tooling/e2e-test-images
 IMAGE_NAME?=agnhost
 IMAGE_TAG?=2.66.1
 IMAGE?=$(IMAGE_REPO)/$(IMAGE_NAME):$(IMAGE_TAG)
@@ -14,7 +14,7 @@ GOLANG_IMAGE?=public.ecr.aws/eks-distro-build-tooling/golang:$(firstword $(subst
 GOVULNCHECK_VERSION?=v1.10.0
 
 RUNTIME_IMAGE_TAG_agnhost=public.ecr.aws/docker/library/alpine:3
-RUNTIME_IMAGE_TAG_glibc-dns-testing=public.ecr.aws/docker/library/debian:bookworm-slim
+RUNTIME_IMAGE_TAG_glibc-dns-testing=public.ecr.aws/docker/library/debian:trixie-slim
 RUNTIME_IMAGE_TAG_nginx=public.ecr.aws/docker/library/nginx:stable-alpine
 GO_BINARIES_agnhost=/agnhost
 IGNORED_PACKAGES_nginx=^nginx
@@ -33,7 +33,7 @@ BUILD_INPUTS_HASH?=
 FORCE_BUILD?=false
 
 IMAGE_PLATFORMS?=linux/amd64,linux/arm64
-IMAGE_METADATA_FILE?=/tmp/$(IMAGE_NAME)-$(IMAGE_TAG)-metadata.json
+IMAGE_METADATA_FILE?=/tmp/$(subst /,-,$(IMAGE_NAME))-$(IMAGE_TAG)-metadata.json
 
 FOREACH_IMAGE=failed=""; \
 	while read -r name tag <&3; do \
@@ -71,7 +71,7 @@ local-image: buildkit-check
 
 .PHONY: image
 image: buildkit-check
-	$(call BUILDCTL,--opt label:$(BUILD_INPUTS_LABEL)=$(BUILD_INPUTS_HASH) --metadata-file $(IMAGE_METADATA_FILE) --output type=image$(comma)oci-mediatypes=true$(comma)"name=$(IMAGE)"$(comma)push=true)
+	$(call BUILDCTL,--opt label:$(BUILD_INPUTS_LABEL)=$(BUILD_INPUTS_HASH) --metadata-file $(IMAGE_METADATA_FILE) --output type=image$(comma)oci-mediatypes=true$(comma)"name=$(IMAGE_REPO)/$(IMAGE_NAME)"$(comma)push-by-digest=true$(comma)name-canonical=true$(comma)push=true)
 	$(MAKE_DIR)/append_upstream_windows_manifests.sh $(IMAGE) $(BASE_IMAGE) $(IMAGE_METADATA_FILE)
 
 .PHONY: vulncheck
@@ -106,7 +106,7 @@ release-image:
 	else \
 		echo "$(IMAGE) build inputs changed from '$$PUBLISHED' to '$$HASH'"; \
 	fi && \
-	$(MAKE) image KUBERNETES_COMMIT=$$COMMIT RUNTIME_IMAGE=$(RUNTIME_IMAGE_TAG)@$$RUNTIME_DIGEST BUILD_INPUTS_HASH=$$HASH
+	$(MAKE) image KUBERNETES_COMMIT=$$COMMIT BASE_IMAGE=$(BASE_IMAGE)@$$BASE_DIGEST RUNTIME_IMAGE=$(RUNTIME_IMAGE_TAG)@$$RUNTIME_DIGEST BUILD_INPUTS_HASH=$$HASH
 
 .PHONY: build
 build:
