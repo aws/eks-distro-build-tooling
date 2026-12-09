@@ -13,8 +13,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Adds to IMAGES every agnhost, glibc-dns-testing and nginx tag that a supported kubernetes branch (and master) uses.
-# Run by the check-upstream-e2e-test-images periodic, which opens a PR with the change.
 set -o errexit
 set -o nounset
 set -o pipefail

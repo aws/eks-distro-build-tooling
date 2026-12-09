@@ -1,5 +1,3 @@
-# Rebuilds the upstream kubernetes e2e test images listed in IMAGES without known CVEs.
-# `make release` rebuilds a tag only when its build inputs change or the published image has a fixable vulnerability.
 IMAGE_REPO?=public.ecr.aws/eks-distro-build-tooling/e2e-test-images
 IMAGE_NAME?=agnhost
 IMAGE_TAG?=2.66.1

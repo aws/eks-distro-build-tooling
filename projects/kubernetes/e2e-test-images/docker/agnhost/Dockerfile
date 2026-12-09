@@ -1,5 +1,3 @@
-# Builds /agnhost from the kubernetes commit upstream used, with every vulnerable Go module bumped,
-# on the current Alpine 3.x; every other file is copied from the upstream image.
 ARG BASE_IMAGE
 ARG GOLANG_IMAGE
 ARG RUNTIME_IMAGE

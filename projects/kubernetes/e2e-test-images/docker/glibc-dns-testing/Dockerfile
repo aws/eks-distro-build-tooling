@@ -1,4 +1,3 @@
-# Rebuilds glibc-dns-testing on the current upgraded Debian release; /coredns is copied from the upstream image.
 ARG BASE_IMAGE
 ARG RUNTIME_IMAGE
 

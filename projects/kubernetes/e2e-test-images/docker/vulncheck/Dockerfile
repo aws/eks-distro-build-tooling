@@ -1,5 +1,3 @@
-# Fails when the published image has an outdated OS package or a Go binary with a known vulnerability.
-# `make release` runs it before skipping an unchanged build, so new CVEs trigger a rebuild.
 ARG PUBLISHED_IMAGE
 ARG GOLANG_IMAGE
 

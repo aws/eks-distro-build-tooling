@@ -13,8 +13,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Builds /agnhost from kubernetes source, bumping every Go module govulncheck reports as vulnerable.
-# Fails if a vulnerability remains that a module bump cannot fix.
 set -o errexit -o nounset -o pipefail
 
 SRC_DIR="$1"; OUT="$2"; VERSION="$3"; ARCH="$4"

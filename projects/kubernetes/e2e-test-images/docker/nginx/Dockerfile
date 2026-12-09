@@ -1,4 +1,3 @@
-# Rebuilds the nginx e2e test image on the current upgraded nginx stable Alpine image.
 ARG RUNTIME_IMAGE
 
 FROM $RUNTIME_IMAGE
