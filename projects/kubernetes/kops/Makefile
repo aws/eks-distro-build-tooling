@@ -10,13 +10,14 @@ KOPS_REPO_URL?="https://github.com/kubernetes/kops.git"
 GITHUB_EMAIL?="prow@amazonaws.com"
 GITHUB_USER?="Prow Bot"
 
-export PATH:=/go/go$(shell yq e '.GOLANG_DEFAULT_MINOR' $(BASE_DIRECTORY)/builder-base/versions.yaml)/bin:$(PATH)
+GOLANG_VERSION?=1.27
+export PATH:=/go/go$(GOLANG_VERSION)/bin:$(PATH)
 
 .PHONY: build
-build: check-env clone-kops patch-kops build-nodeup build-kops pull-binaries pull-images move-nodeup-binaries move-kops-binaries sync-artifacts-to-s3-dry-run
+build: check-env clone-kops patch-kops build-nodeup build-kops pull-images pull-upstream-file-assets move-nodeup-binaries move-kops-binaries sync-artifacts-to-s3-dry-run sync-upstream-file-assets-to-s3-dry-run
 
 .PHONY: release
-release: build sync-artifacts-to-s3
+release: build sync-artifacts-to-s3 sync-upstream-file-assets-to-s3
 
 .PHONY: clone-kops
 clone-kops:
@@ -37,13 +38,13 @@ build-nodeup:
 build-kops:
 	(cd $(CLONED_REPO_DIRECTORY) && make crossbuild)
 
-.PHONY: pull-binaries
-pull-binaries:
-	source $(PROJECT_DIRECTORY)/kops_artifacts_management_tools.sh && fetch_kops_binaries
-
 .PHONY: pull-images
 pull-images:
 	source $(PROJECT_DIRECTORY)/kops_artifacts_management_tools.sh && fetch_kops_images
+
+.PHONY: pull-upstream-file-assets
+pull-upstream-file-assets:
+	source $(PROJECT_DIRECTORY)/kops_artifacts_management_tools.sh && fetch_upstream_file_assets
 
 .PHONY: move-nodeup-binaries
 move-nodeup-binaries:
@@ -60,6 +61,14 @@ sync-artifacts-to-s3-dry-run: check-env
 .PHONY: sync-artifacts-to-s3
 sync-artifacts-to-s3: check-env
 	source $(PROJECT_DIRECTORY)/kops_artifacts_management_tools.sh && sync_artifacts_to_s3 $(ARTIFACTS_BUCKET) $(PROJECT_DIRECTORY)/output/kops kops true false
+
+.PHONY: sync-upstream-file-assets-to-s3-dry-run
+sync-upstream-file-assets-to-s3-dry-run: check-env
+	source $(PROJECT_DIRECTORY)/kops_artifacts_management_tools.sh && sync_upstream_file_assets_to_s3 $(ARTIFACTS_BUCKET) true
+
+.PHONY: sync-upstream-file-assets-to-s3
+sync-upstream-file-assets-to-s3: check-env
+	source $(PROJECT_DIRECTORY)/kops_artifacts_management_tools.sh && sync_upstream_file_assets_to_s3 $(ARTIFACTS_BUCKET) false
 
 .PHONY: clean
 clean:
