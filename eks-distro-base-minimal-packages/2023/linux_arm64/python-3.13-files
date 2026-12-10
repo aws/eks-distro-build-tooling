@@ -330,7 +330,7 @@
 -rwxr-xr-x   197KiB /usr/lib64/libk5crypto.so.3.1
 -rwxr-xr-x   198KiB /usr/lib64/libkdb5.so.10.0
 -rwxr-xr-x   196KiB /usr/lib64/libkeyutils.so.1.10
--rwxr-xr-x   981KiB /usr/lib64/libkrb5.so.3.3
+-rwxr-xr-x   982KiB /usr/lib64/libkrb5.so.3.3
 -rwxr-xr-x   197KiB /usr/lib64/libkrb5support.so.0.1
 -rwxr-xr-x   263KiB /usr/lib64/liblzma.so.5.2.5
 -rwxr-xr-x   660KiB /usr/lib64/libm.so.6
@@ -368,7 +368,7 @@
 -rwxr-xr-x   196KiB /usr/lib64/libutil.so.1
 -rwxr-xr-x   196KiB /usr/lib64/libuuid.so.1.3.0
 -rwxr-xr-x   197KiB /usr/lib64/libz.so.1.2.11
--rwxr-xr-x   714KiB /usr/lib64/libzstd.so.1.5.5
+-rwxr-xr-x   713KiB /usr/lib64/libzstd.so.1.5.7
 -rwxr-xr-x   198KiB /usr/lib64/ossl-modules/legacy.so
 -rw-r--r--    14KiB /usr/lib64/python3.13/LICENSE.txt
 -rw-r--r--   5.1KiB /usr/lib64/python3.13/__future__.py
@@ -1840,7 +1840,7 @@
 -rwxr-xr-x   199KiB /usr/lib64/python3.13/lib-dynload/_multibytecodec.cpython-313-aarch64-linux-gnu.so
 -rwxr-xr-x   197KiB /usr/lib64/python3.13/lib-dynload/_multiprocessing.cpython-313-aarch64-linux-gnu.so
 -rwxr-xr-x   197KiB /usr/lib64/python3.13/lib-dynload/_opcode.cpython-313-aarch64-linux-gnu.so
--rwxr-xr-x   264KiB /usr/lib64/python3.13/lib-dynload/_pickle.cpython-313-aarch64-linux-gnu.so
+-rwxr-xr-x   263KiB /usr/lib64/python3.13/lib-dynload/_pickle.cpython-313-aarch64-linux-gnu.so
 -rwxr-xr-x   196KiB /usr/lib64/python3.13/lib-dynload/_posixshmem.cpython-313-aarch64-linux-gnu.so
 -rwxr-xr-x   196KiB /usr/lib64/python3.13/lib-dynload/_posixsubprocess.cpython-313-aarch64-linux-gnu.so
 -rwxr-xr-x   197KiB /usr/lib64/python3.13/lib-dynload/_queue.cpython-313-aarch64-linux-gnu.so
@@ -2047,7 +2047,7 @@
 -rw-r--r--    41KiB /usr/lib64/python3.13/re/_parser.py
 -rw-r--r--   7.9KiB /usr/lib64/python3.13/reprlib.py
 -rw-r--r--   7.7KiB /usr/lib64/python3.13/rlcompleter.py
--rw-r--r--    13KiB /usr/lib64/python3.13/runpy.py
+-rw-r--r--    14KiB /usr/lib64/python3.13/runpy.py
 -rw-r--r--   6.3KiB /usr/lib64/python3.13/sched.py
 -rw-r--r--   2.0KiB /usr/lib64/python3.13/secrets.py
 -rw-r--r--    20KiB /usr/lib64/python3.13/selectors.py
@@ -4810,7 +4810,7 @@ lrwxrwxrwx      15B /usr/lib64/libtinfo.so.6 libtinfo.so.6.6
 lrwxrwxrwx      17B /usr/lib64/libtirpc.so.3 libtirpc.so.3.0.0
 lrwxrwxrwx      16B /usr/lib64/libuuid.so.1 libuuid.so.1.3.0
 lrwxrwxrwx      14B /usr/lib64/libz.so.1 libz.so.1.2.11
-lrwxrwxrwx      16B /usr/lib64/libzstd.so.1 libzstd.so.1.5.5
+lrwxrwxrwx      16B /usr/lib64/libzstd.so.1 libzstd.so.1.5.7
 lrwxrwxrwx      10B /usr/tmp ../var/tmp
 lrwxrwxrwx      11B /var/lock ../run/lock
 lrwxrwxrwx      10B /var/mail spool/mail
