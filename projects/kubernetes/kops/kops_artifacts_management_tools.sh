@@ -39,6 +39,38 @@ NODEUP_SUPPORTED_PLATFORMS=("linux")
 SHA_SUFFIX=".sha256"
 TARBALL_SUFFIX=".tar.gz"
 
+UPSTREAM_OUTPUT_DIR="$PROJECT_DIRECTORY/output/upstream"
+# These must match the kOps defaults for GIT_TAG because spec.assets.fileRepository remaps them to the artifacts bucket.
+CONTAINERD_VERSION="2.3.6"
+RUNC_VERSION="1.5.1"
+ECR_CREDENTIAL_PROVIDER_VERSION="v1.31.7"
+
+fetch_upstream_file_assets() {
+  for ARCH in "${SUPPORTED_ARCHS[@]}"
+  do
+    local urls=(
+      "https://github.com/containerd/containerd/releases/download/v${CONTAINERD_VERSION}/containerd-${CONTAINERD_VERSION}-linux-${ARCH}.tar.gz"
+      "https://github.com/opencontainers/runc/releases/download/v${RUNC_VERSION}/runc.${ARCH}"
+      "https://artifacts.k8s.io/binaries/cloud-provider-aws/${ECR_CREDENTIAL_PROVIDER_VERSION}/linux/${ARCH}/ecr-credential-provider-linux-${ARCH}"
+    )
+    for url in "${urls[@]}"
+    do
+      curl -fL --create-dirs -o "$UPSTREAM_OUTPUT_DIR/${url#https://*/}" "$url"
+    done
+  done
+}
+
+sync_upstream_file_assets_to_s3() {
+  local artifact_bucket="${1?First argument is the target artifacts s3 bucket}"
+  local dry_run="${2?Second argument is true for a dry run}"
+
+  if [ "$dry_run" = "true" ]; then
+    aws s3 cp "$UPSTREAM_OUTPUT_DIR" "s3://${artifact_bucket}/" --recursive --dryrun
+  else
+    aws s3 sync "$UPSTREAM_OUTPUT_DIR" "s3://${artifact_bucket}/"
+  fi
+}
+
 fetch_kops_images() {
   for IMAGE in "${KOPS_IMAGES[@]}"
   do
