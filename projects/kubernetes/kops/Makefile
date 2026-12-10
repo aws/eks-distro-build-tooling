@@ -10,10 +10,11 @@ KOPS_REPO_URL?="https://github.com/kubernetes/kops.git"
 GITHUB_EMAIL?="prow@amazonaws.com"
 GITHUB_USER?="Prow Bot"
 
-export PATH:=/go/go$(shell yq e '.GOLANG_DEFAULT_MINOR' $(BASE_DIRECTORY)/builder-base/versions.yaml)/bin:$(PATH)
+GOLANG_VERSION?=1.27
+export PATH:=/go/go$(GOLANG_VERSION)/bin:$(PATH)
 
 .PHONY: build
-build: check-env clone-kops patch-kops build-nodeup build-kops pull-binaries pull-images move-nodeup-binaries move-kops-binaries sync-artifacts-to-s3-dry-run
+build: check-env clone-kops patch-kops build-nodeup build-kops pull-images move-nodeup-binaries move-kops-binaries sync-artifacts-to-s3-dry-run
 
 .PHONY: release
 release: build sync-artifacts-to-s3
@@ -36,10 +37,6 @@ build-nodeup:
 .PHONY: build-kops
 build-kops:
 	(cd $(CLONED_REPO_DIRECTORY) && make crossbuild)
-
-.PHONY: pull-binaries
-pull-binaries:
-	source $(PROJECT_DIRECTORY)/kops_artifacts_management_tools.sh && fetch_kops_binaries
 
 .PHONY: pull-images
 pull-images:

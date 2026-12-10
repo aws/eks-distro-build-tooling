@@ -25,15 +25,12 @@ OUTPUT_DIR="$PROJECT_DIRECTORY/output/kops"
 KOPS_VERSION_TAG="$(sed 's/v//' "$PROJECT_DIRECTORY/GIT_TAG")"
 
 KOPS_BINARIES_BASE_URL="https://artifacts.k8s.io/binaries/kops"
-CHANNELS_BINARY="channels"
-PROTOKUBE_BINARY="protokube"
-KOPS_BINARIES=("$CHANNELS_BINARY" "$PROTOKUBE_BINARY")
 
 DNS_CONTROLLER="dns-controller"
 KOPS_CONTROLLER="kops-controller"
+KOPS_CHANNELS="kops-channels"
 KUBE_APISERVER_HEALTHCHECK="kube-apiserver-healthcheck"
-KOPS_UTILS_CP="kops-utils-cp"
-KOPS_IMAGES=("$DNS_CONTROLLER" "$KOPS_CONTROLLER" "$KUBE_APISERVER_HEALTHCHECK" "$KOPS_UTILS_CP")
+KOPS_IMAGES=("$DNS_CONTROLLER" "$KOPS_CONTROLLER" "$KOPS_CHANNELS" "$KUBE_APISERVER_HEALTHCHECK")
 
 SUPPORTED_ARCHS=("arm64" "amd64")
 KOPS_SUPPORTED_PLATFORMS=("linux" "darwin")
@@ -41,23 +38,6 @@ NODEUP_SUPPORTED_PLATFORMS=("linux")
 
 SHA_SUFFIX=".sha256"
 TARBALL_SUFFIX=".tar.gz"
-
-fetch_kops_binaries() {
-  for BINARY in "${KOPS_BINARIES[@]}"
-  do
-    for ARCH in "${SUPPORTED_ARCHS[@]}"
-    do
-      for PLATFORM in "${KOPS_SUPPORTED_PLATFORMS[@]}"
-      do
-          local kops_artifacts_output_dir="$OUTPUT_DIR/$KOPS_VERSION_TAG/$PLATFORM/$ARCH"
-          local release_artifact_url="$KOPS_BINARIES_BASE_URL/$KOPS_VERSION_TAG/$PLATFORM/$ARCH/$BINARY"
-          local release_artifact_checksum_url="${release_artifact_url}${SHA_SUFFIX}"
-          curl -L --create-dirs -o "$kops_artifacts_output_dir/$BINARY" "$release_artifact_url"
-          curl -L --create-dirs -o "$kops_artifacts_output_dir/${BINARY}${SHA_SUFFIX}" "$release_artifact_checksum_url"
-      done
-    done
-  done
-}
 
 fetch_kops_images() {
   for IMAGE in "${KOPS_IMAGES[@]}"
@@ -68,8 +48,8 @@ fetch_kops_images() {
         local image_output_dir="$OUTPUT_DIR/$KOPS_VERSION_TAG/images"
         local image_url="$KOPS_BINARIES_BASE_URL/$KOPS_VERSION_TAG/images/$image_name"
         local image_checksum_url="${image_url}${SHA_SUFFIX}"
-        curl -L --create-dirs -o "$image_output_dir/$image_name" "$image_url"
-        curl -L --create-dirs -o "$image_output_dir/${image_name}${SHA_SUFFIX}" "$image_checksum_url"
+        curl -fL --create-dirs -o "$image_output_dir/$image_name" "$image_url"
+        curl -fL --create-dirs -o "$image_output_dir/${image_name}${SHA_SUFFIX}" "$image_checksum_url"
       done
   done
 }
@@ -80,10 +60,10 @@ move_nodeup_binaries() {
     for PLATFORM in "${NODEUP_SUPPORTED_PLATFORMS[@]}"
     do
       local binary_path="$PROJECT_DIRECTORY/kops/.build/dist/$PLATFORM/$ARCH/nodeup"
-      local binary_upload_path="$OUTPUT_DIR/$KOPS_VERSION_TAG/$PLATFORM/$ARCH/nodeup"
-      cp "$binary_path" "$binary_upload_path"
-      # While we're in here, we generate the checksums for the nodeup binaries and output them to the output dir
-      sha256sum "$binary_path" | cut -d " " -f 1 >> "${binary_upload_path}${SHA_SUFFIX}"
+      local binary_upload_path="$OUTPUT_DIR/$KOPS_VERSION_TAG/$PLATFORM/$ARCH/nodeup.xz"
+      mkdir -p "$(dirname "$binary_upload_path")"
+      bash "$PROJECT_DIRECTORY/kops/tools/xz.sh" "$binary_path" "$binary_upload_path"
+      sha256sum "$binary_upload_path" | cut -d " " -f 1 > "${binary_upload_path}${SHA_SUFFIX}"
     done
   done
 }
@@ -95,6 +75,7 @@ move_kops_binaries() {
     do
       local binary_path="$PROJECT_DIRECTORY/kops/.build/dist/$PLATFORM/$ARCH/kops"
       local binary_upload_path="$OUTPUT_DIR/$KOPS_VERSION_TAG/$PLATFORM/$ARCH/kops"
+      mkdir -p "$(dirname "$binary_upload_path")"
       cp "$binary_path" "$binary_upload_path"
       # While we're in here, we generate the checksums for the kops binaries and output them to the output dir
       sha256sum "$binary_path" | cut -d " " -f 1 >> "${binary_upload_path}${SHA_SUFFIX}"
