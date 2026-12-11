@@ -137,6 +137,9 @@ for version in "${WINDOWS_VERSIONS[@]}"; do
   echo true >$MAKE_ROOT/eks-distro-windows-base-$version-pushed
 done
 common::run_target "create-pr" "standard/create-pr/all-create-prs" "BUILD_DEPS=true REPO_OWNER=foo MOCK_UPDATE_BASE_IMAGE=unused JOB_TYPE=presubmit LOG_CAT_PUSHED_FILE=true"
+common::run_target "create-pr" "update-group/windows/create-pr" "REPO_OWNER=foo MOCK_UPDATE_BASE_IMAGE=unused JOB_TYPE=presubmit LOG_CAT_PUSHED_FILE=true UPDATE_GROUP=windows"
+common::run_target "create-pr" "update-group/linux/create-pr" "REPO_OWNER=foo MOCK_UPDATE_BASE_IMAGE=unused JOB_TYPE=presubmit LOG_CAT_PUSHED_FILE=true UPDATE_GROUP=linux"
+common::run_target "update" "update-group/windows/update" "REPO_OWNER=foo MOCK_CHECK_UPDATE=none JOB_TYPE=someotherjob LOG_CAT_PUSHED_FILE=true UPDATE_GROUP=windows"
 
 if [[ "$EXIT_CODE" -eq 0 ]]; then
   echo "No makefile test failures!"
