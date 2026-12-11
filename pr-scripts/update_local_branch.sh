@@ -29,7 +29,8 @@ function retry() {
             >&2 echo "Command failed. Attempt $n/$max:"
             sleep $delay;
             else
-            fail "The command has failed after $n attempts."
+            >&2 echo "The command has failed after $n attempts."
+            return 1
             fi
         }
     done
@@ -69,6 +70,11 @@ if [ $(git branch --show-current) != $PR_BRANCH ]; then
         git checkout $PR_BRANCH
     else
         retry 2 git fetch upstream
-        git checkout upstream/main -b $PR_BRANCH
+        BASE_REF=upstream/main
+        if [ "$REPO" = "eks-distro-build-tooling" ]; then
+            # Branch from the job's commit because create_pr.sh copies files from this clone.
+            BASE_REF=$(git -C ${SCRIPT_ROOT}/.. rev-parse HEAD)
+        fi
+        git checkout $BASE_REF -b $PR_BRANCH
     fi
 fi
