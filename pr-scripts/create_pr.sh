@@ -176,4 +176,7 @@ ssh-agent bash -c 'ssh-add /secrets/ssh-secrets/ssh-key; ssh -o StrictHostKeyChe
 
 if [ "$PR_EXISTS" = "[]" ]; then
   gh pr create --title "$PR_TITLE" --body "$PR_BODY"
+else
+  PR_NUMBER=$(jq -r '.[0].number' <<< "$PR_EXISTS")
+  gh pr edit "$PR_NUMBER" --repo "${REPO_OWNER}/${REPO}" --body "$PR_BODY" || echo "WARNING: could not refresh the body of PR #${PR_NUMBER}, its job log link may be stale"
 fi
