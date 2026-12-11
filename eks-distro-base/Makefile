@@ -294,11 +294,21 @@ ADD_BASE_VERSIONED_VARIANT=$(if $(BASE_VERSIONED_VARIANT),$(BASE_VERSIONED_VARIA
 
 # ************** FINAL TARGETS *******************************
 IMAGE_TARGETS=standard-images $(addprefix minimal-images-, $(MINIMAL_VARIANTS))
-UPDATE_TARGETS=standard-update $(addprefix minimal-update-, $(MINIMAL_VARIANTS)) windows-update
-CREATE_PR_TARGETS=standard-create-pr $(addprefix minimal-create-pr-, $(MINIMAL_VARIANTS)) windows-create-pr
+UPDATE_GROUP?=all
+LINUX_UPDATE_TARGETS=standard-update $(addprefix minimal-update-, $(MINIMAL_VARIANTS))
+LINUX_CREATE_PR_TARGETS=standard-create-pr $(addprefix minimal-create-pr-, $(MINIMAL_VARIANTS))
+UPDATE_TARGETS_all=windows-update $(LINUX_UPDATE_TARGETS)
+UPDATE_TARGETS_linux=$(LINUX_UPDATE_TARGETS)
+UPDATE_TARGETS_windows=windows-update
+CREATE_PR_TARGETS_all=$(LINUX_CREATE_PR_TARGETS) windows-create-pr
+CREATE_PR_TARGETS_linux=$(LINUX_CREATE_PR_TARGETS)
+CREATE_PR_TARGETS_windows=windows-create-pr
+UPDATE_GROUP_ERROR=$(error UPDATE_GROUP must be all, linux, or windows, got $(UPDATE_GROUP))
+UPDATE_TARGETS=$(if $(filter undefined,$(origin UPDATE_TARGETS_$(UPDATE_GROUP))),$(UPDATE_GROUP_ERROR),$(UPDATE_TARGETS_$(UPDATE_GROUP)))
+CREATE_PR_TARGETS=$(if $(filter undefined,$(origin CREATE_PR_TARGETS_$(UPDATE_GROUP))),$(UPDATE_GROUP_ERROR),$(CREATE_PR_TARGETS_$(UPDATE_GROUP)))
 # ************************************************************
 
-IMAGE_UPDATE_BRANCH=image-tag-update-al$(AL_TAG)
+IMAGE_UPDATE_BRANCH=$(if $(filter windows,$(UPDATE_GROUP)),image-tag-update-windows,image-tag-update-al$(AL_TAG))
 
 BUILDCTL_BUILD_ARGS?=
 
