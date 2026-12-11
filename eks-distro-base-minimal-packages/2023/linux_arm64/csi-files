@@ -648,7 +648,7 @@
 -rwxr-xr-x   262KiB /usr/lib64/libevent_extra-2.1.so.7.0.1
 -rwxr-xr-x   196KiB /usr/lib64/libevent_openssl-2.1.so.7.0.1
 -rwxr-xr-x   196KiB /usr/lib64/libevent_pthreads-2.1.so.7.0.1
--rwxr-xr-x   263KiB /usr/lib64/libexpat.so.1.12.3
+-rwxr-xr-x   327KiB /usr/lib64/libexpat.so.1.14.0
 -rwxr-xr-x   523KiB /usr/lib64/libext2fs.so.2.4
 -rwxr-xr-x   401KiB /usr/lib64/libfdisk.so.1.1.0
 -rwxr-xr-x   197KiB /usr/lib64/libffi.so.8.1.2
@@ -3143,7 +3143,7 @@
 -rwxr-xr-x   196KiB /usr/lib64/security/pam_warn.so
 -rwxr-xr-x   196KiB /usr/lib64/security/pam_wheel.so
 -rwxr-xr-x   196KiB /usr/lib64/security/pam_xauth.so
--rwxr-xr-x   3.5MiB /usr/lib64/systemd/libsystemd-shared-252.23-15.amzn2023.so
+-rwxr-xr-x   3.5MiB /usr/lib64/systemd/libsystemd-shared-252.23-16.amzn2023.so
 -rwxr-xr-x   196KiB /usr/libexec/awk/grcat
 -rwxr-xr-x   196KiB /usr/libexec/awk/pwcat
 -rwxr-xr-x   196KiB /usr/libexec/coreutils/libstdbuf.so
@@ -6497,7 +6497,7 @@ lrwxrwxrwx      26B /usr/lib64/libevent_core-2.1.so.7 libevent_core-2.1.so.7.0.1
 lrwxrwxrwx      27B /usr/lib64/libevent_extra-2.1.so.7 libevent_extra-2.1.so.7.0.1
 lrwxrwxrwx      29B /usr/lib64/libevent_openssl-2.1.so.7 libevent_openssl-2.1.so.7.0.1
 lrwxrwxrwx      30B /usr/lib64/libevent_pthreads-2.1.so.7 libevent_pthreads-2.1.so.7.0.1
-lrwxrwxrwx      18B /usr/lib64/libexpat.so.1 libexpat.so.1.12.3
+lrwxrwxrwx      18B /usr/lib64/libexpat.so.1 libexpat.so.1.14.0
 lrwxrwxrwx      16B /usr/lib64/libext2fs.so.2 libext2fs.so.2.4
 lrwxrwxrwx      17B /usr/lib64/libfdisk.so.1 libfdisk.so.1.1.0
 lrwxrwxrwx      15B /usr/lib64/libffi.so.8 libffi.so.8.1.2

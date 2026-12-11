@@ -16025,7 +16025,7 @@
 -rwxr-xr-x   197KiB /usr/lib64/libeconf.so.0.7.9
 -rwxr-xr-x   263KiB /usr/lib64/libedit.so.0.0.67
 -rwxr-xr-x   262KiB /usr/lib64/libelf-0.188.so
--rwxr-xr-x   263KiB /usr/lib64/libexpat.so.1.12.3
+-rwxr-xr-x   327KiB /usr/lib64/libexpat.so.1.14.0
 -rwxr-xr-x   401KiB /usr/lib64/libfdisk.so.1.1.0
 -rwxr-xr-x   197KiB /usr/lib64/libffi.so.8.1.2
 -rwxr-xr-x   328KiB /usr/lib64/libfido2.so.1.10.0
@@ -16048,7 +16048,7 @@
 -rwxr-xr-x   198KiB /usr/lib64/libkdb5.so.10.0
 -rwxr-xr-x   196KiB /usr/lib64/libkeyutils.so.1.10
 -rwxr-xr-x   196KiB /usr/lib64/libkrad.so.0.0
--rwxr-xr-x   981KiB /usr/lib64/libkrb5.so.3.3
+-rwxr-xr-x   982KiB /usr/lib64/libkrb5.so.3.3
 -rwxr-xr-x   197KiB /usr/lib64/libkrb5support.so.0.1
 -rwxr-xr-x   198KiB /usr/lib64/liblber-2.4.so.2.11.5
 -rwxr-xr-x   458KiB /usr/lib64/libldap_r-2.4.so.2.11.5
@@ -16112,7 +16112,7 @@
 -rwxr-xr-x   196KiB /usr/lib64/libuuid.so.1.3.0
 -rwxr-xr-x   197KiB /usr/lib64/libverto.so.1.0.0
 -rwxr-xr-x   197KiB /usr/lib64/libz.so.1.2.11
--rwxr-xr-x   714KiB /usr/lib64/libzstd.so.1.5.5
+-rwxr-xr-x   713KiB /usr/lib64/libzstd.so.1.5.7
 -rwxr-xr-x   1.7MiB /usr/lib64/ossl-modules/fips.so
 -rwxr-xr-x   198KiB /usr/lib64/ossl-modules/legacy.so
 -rwxr-xr-x   196KiB /usr/lib64/sasl2/libanonymous.so.3.0.0
@@ -20098,7 +20098,7 @@ lrwxrwxrwx      14B /usr/lib64/libdw.so.1 libdw-0.188.so
 lrwxrwxrwx      17B /usr/lib64/libeconf.so.0 libeconf.so.0.7.9
 lrwxrwxrwx      17B /usr/lib64/libedit.so.0 libedit.so.0.0.67
 lrwxrwxrwx      15B /usr/lib64/libelf.so.1 libelf-0.188.so
-lrwxrwxrwx      18B /usr/lib64/libexpat.so.1 libexpat.so.1.12.3
+lrwxrwxrwx      18B /usr/lib64/libexpat.so.1 libexpat.so.1.14.0
 lrwxrwxrwx      17B /usr/lib64/libfdisk.so.1 libfdisk.so.1.1.0
 lrwxrwxrwx      15B /usr/lib64/libffi.so.8 libffi.so.8.1.2
 lrwxrwxrwx      18B /usr/lib64/libfido2.so.1 libfido2.so.1.10.0
@@ -20171,7 +20171,7 @@ lrwxrwxrwx      20B /usr/lib64/libutempter.so.0 libutempter.so.1.2.1
 lrwxrwxrwx      16B /usr/lib64/libuuid.so.1 libuuid.so.1.3.0
 lrwxrwxrwx      17B /usr/lib64/libverto.so.1 libverto.so.1.0.0
 lrwxrwxrwx      14B /usr/lib64/libz.so.1 libz.so.1.2.11
-lrwxrwxrwx      16B /usr/lib64/libzstd.so.1 libzstd.so.1.5.5
+lrwxrwxrwx      16B /usr/lib64/libzstd.so.1 libzstd.so.1.5.7
 lrwxrwxrwx      21B /usr/lib64/sasl2/libanonymous.so libanonymous.so.3.0.0
 lrwxrwxrwx      21B /usr/lib64/sasl2/libanonymous.so.3 libanonymous.so.3.0.0
 lrwxrwxrwx      18B /usr/lib64/sasl2/libsasldb.so libsasldb.so.3.0.0

@@ -16415,7 +16415,7 @@
 -rwxr-xr-x    53KiB /usr/lib64/libeconf.so.0.7.9
 -rwxr-xr-x   239KiB /usr/lib64/libedit.so.0.0.67
 -rwxr-xr-x   110KiB /usr/lib64/libelf-0.188.so
--rwxr-xr-x   199KiB /usr/lib64/libexpat.so.1.12.3
+-rwxr-xr-x   215KiB /usr/lib64/libexpat.so.1.14.0
 -rwxr-xr-x   334KiB /usr/lib64/libfdisk.so.1.1.0
 -rwxr-xr-x    49KiB /usr/lib64/libffi.so.8.1.2
 -rwxr-xr-x   219KiB /usr/lib64/libfido2.so.1.10.0
@@ -23547,7 +23547,7 @@ lrwxrwxrwx      14B /usr/lib64/libdw.so.1 libdw-0.188.so
 lrwxrwxrwx      17B /usr/lib64/libeconf.so.0 libeconf.so.0.7.9
 lrwxrwxrwx      17B /usr/lib64/libedit.so.0 libedit.so.0.0.67
 lrwxrwxrwx      15B /usr/lib64/libelf.so.1 libelf-0.188.so
-lrwxrwxrwx      18B /usr/lib64/libexpat.so.1 libexpat.so.1.12.3
+lrwxrwxrwx      18B /usr/lib64/libexpat.so.1 libexpat.so.1.14.0
 lrwxrwxrwx      17B /usr/lib64/libfdisk.so.1 libfdisk.so.1.1.0
 lrwxrwxrwx      15B /usr/lib64/libffi.so.8 libffi.so.8.1.2
 lrwxrwxrwx      18B /usr/lib64/libfido2.so.1 libfido2.so.1.10.0

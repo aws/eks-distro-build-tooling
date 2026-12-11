@@ -4519,7 +4519,7 @@
 -rwxr-xr-x   196KiB /usr/lib64/libdrop_ambient.so.0.0.0
 -rwxr-xr-x   717KiB /usr/lib64/libdw-0.188.so
 -rwxr-xr-x   262KiB /usr/lib64/libelf-0.188.so
--rwxr-xr-x   263KiB /usr/lib64/libexpat.so.1.12.3
+-rwxr-xr-x   327KiB /usr/lib64/libexpat.so.1.14.0
 -rwxr-xr-x   197KiB /usr/lib64/libffi.so.8.1.2
 -rwxr-xr-x   199KiB /usr/lib64/libform.so.6.6
 -rwxr-xr-x   199KiB /usr/lib64/libformw.so.6.6
@@ -4984,9 +4984,9 @@
 -rw-r--r--   8.1KiB /usr/lib64/python3.12/__pycache__/rlcompleter.cpython-312.opt-1.pyc
 -rw-r--r--   5.5KiB /usr/lib64/python3.12/__pycache__/rlcompleter.cpython-312.opt-2.pyc
 -rw-r--r--   8.1KiB /usr/lib64/python3.12/__pycache__/rlcompleter.cpython-312.pyc
--rw-r--r--    14KiB /usr/lib64/python3.12/__pycache__/runpy.cpython-312.opt-1.pyc
--rw-r--r--    12KiB /usr/lib64/python3.12/__pycache__/runpy.cpython-312.opt-2.pyc
--rw-r--r--    14KiB /usr/lib64/python3.12/__pycache__/runpy.cpython-312.pyc
+-rw-r--r--    15KiB /usr/lib64/python3.12/__pycache__/runpy.cpython-312.opt-1.pyc
+-rw-r--r--    13KiB /usr/lib64/python3.12/__pycache__/runpy.cpython-312.opt-2.pyc
+-rw-r--r--    15KiB /usr/lib64/python3.12/__pycache__/runpy.cpython-312.pyc
 -rw-r--r--   7.6KiB /usr/lib64/python3.12/__pycache__/sched.cpython-312.opt-1.pyc
 -rw-r--r--   4.6KiB /usr/lib64/python3.12/__pycache__/sched.cpython-312.opt-2.pyc
 -rw-r--r--   7.6KiB /usr/lib64/python3.12/__pycache__/sched.cpython-312.pyc
@@ -6537,7 +6537,7 @@
 -rw-r--r--    41KiB /usr/lib64/python3.12/re/_parser.py
 -rw-r--r--   7.0KiB /usr/lib64/python3.12/reprlib.py
 -rw-r--r--   7.7KiB /usr/lib64/python3.12/rlcompleter.py
--rw-r--r--    13KiB /usr/lib64/python3.12/runpy.py
+-rw-r--r--    14KiB /usr/lib64/python3.12/runpy.py
 -rw-r--r--   6.3KiB /usr/lib64/python3.12/sched.py
 -rw-r--r--   2.0KiB /usr/lib64/python3.12/secrets.py
 -rw-r--r--    20KiB /usr/lib64/python3.12/selectors.py
@@ -6839,7 +6839,7 @@
 -rw-r--r--    89KiB /usr/lib64/python3.12/zipfile/__init__.py
 -rw-r--r--      58B /usr/lib64/python3.12/zipfile/__main__.py
 -rw-r--r--   100KiB /usr/lib64/python3.12/zipfile/__pycache__/__init__.cpython-312.opt-1.pyc
--rw-r--r--    93KiB /usr/lib64/python3.12/zipfile/__pycache__/__init__.cpython-312.opt-2.pyc
+-rw-r--r--    94KiB /usr/lib64/python3.12/zipfile/__pycache__/__init__.cpython-312.opt-2.pyc
 -rw-r--r--   100KiB /usr/lib64/python3.12/zipfile/__pycache__/__init__.cpython-312.pyc
 -rw-r--r--     234B /usr/lib64/python3.12/zipfile/__pycache__/__main__.cpython-312.opt-1.pyc
 -rw-r--r--     234B /usr/lib64/python3.12/zipfile/__pycache__/__main__.cpython-312.opt-2.pyc
@@ -13401,7 +13401,7 @@ lrwxrwxrwx      22B /usr/lib64/libdebuginfod.so.1 libdebuginfod-0.188.so
 lrwxrwxrwx      24B /usr/lib64/libdrop_ambient.so.0 libdrop_ambient.so.0.0.0
 lrwxrwxrwx      14B /usr/lib64/libdw.so.1 libdw-0.188.so
 lrwxrwxrwx      15B /usr/lib64/libelf.so.1 libelf-0.188.so
-lrwxrwxrwx      18B /usr/lib64/libexpat.so.1 libexpat.so.1.12.3
+lrwxrwxrwx      18B /usr/lib64/libexpat.so.1 libexpat.so.1.14.0
 lrwxrwxrwx      15B /usr/lib64/libffi.so.8 libffi.so.8.1.2
 lrwxrwxrwx      14B /usr/lib64/libform.so.6 libform.so.6.6
 lrwxrwxrwx      15B /usr/lib64/libformw.so.6 libformw.so.6.6

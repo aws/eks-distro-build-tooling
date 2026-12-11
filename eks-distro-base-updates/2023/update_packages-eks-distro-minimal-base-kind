@@ -1,3 +1,15 @@
 
 amazon-linux-repo-cdn.noarch
+containerd.x86_64
+dbus.x86_64
+dbus-common.noarch
+expat.x86_64
+glibc.x86_64
+glibc-common.x86_64
+glibc-minimal-langpack.x86_64
+libyaml.x86_64
+runc.x86_64
 system-release.noarch
+systemd.x86_64
+systemd-libs.x86_64
+systemd-pam.x86_64
