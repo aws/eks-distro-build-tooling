@@ -805,6 +805,8 @@ create-pr: $(CREATE_PR_TARGETS)
 
 .PHONY: update
 update: SECURITY?=--security
+update: export ALLOW_OPEN_PR=true
+update: export SEED_FROM_OPEN_PR=true
 update: buildkit-check open-pr-check $(UPDATE_TARGETS)
 
 .PHONY: update-base-image-other-repos
@@ -817,6 +819,8 @@ all: release
 ##@ Update targets without --security flag, for quarterly rebuilding of minimal image
 .PHONY: quarterly-update
 quarterly-update: SECURITY?=
+quarterly-update: export ALLOW_OPEN_PR=true
+quarterly-update: export SEED_FROM_OPEN_PR=true
 quarterly-update: buildkit-check open-pr-check $(UPDATE_TARGETS)
 
 ##@ Local Targets

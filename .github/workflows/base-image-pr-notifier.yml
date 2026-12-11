@@ -1,7 +1,7 @@
 name: baseimage-pr-notifier
 on:
   pull_request_target:
-    types: [opened]
+    types: [opened, synchronize]
 jobs:
   baseimage-pr-notifier:
     runs-on: ubuntu-latest
@@ -11,8 +11,12 @@ jobs:
           PR_TITLE: ${{ github.event.pull_request.title }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_ACTION: ${{ github.event.action }}
           SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_URL }}
         run: |
+          if [[ "$PR_ACTION" == "synchronize" ]]; then
+            PR_TITLE="[Still open, updated] $PR_TITLE"
+          fi
           if [[ "$PR_AUTHOR" == "eks-distro-pr-bot" && ( "$PR_TITLE" == *"Update base image"* || "$PR_TITLE" == *"Update builder-base image"* || "$PR_TITLE" == *"Update golang"* || "$PR_TITLE" == *"Update GIT_TAG and GOLANG_VERSION"* || "$PR_TITLE" == *"Update helm chart images"* || "$PR_TITLE" == *"Update Prow component images"* ) ]]; then
             payload=$(jq -n \
               --arg repo "$GITHUB_REPOSITORY" \
