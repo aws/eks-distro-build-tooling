@@ -80,7 +80,6 @@ func UpdateImageDigests(getImageDigest ImageDigestGetter, r *ReleaseConfig, comp
 		assets := componentDer.Assets
 		for _, asset := range assets {
 			if asset.Image != nil {
-				// Skip digest updates for external CSI components
 				if strings.Contains(asset.Image.URI, "public.ecr.aws/csi-components/") {
 					continue
 				}

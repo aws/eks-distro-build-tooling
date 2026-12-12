@@ -24,7 +24,6 @@ import (
 
 type ImageDigestGetter func(repository, tag string) (string, error)
 
-// Function to create release clients for dev release
 func (r *ReleaseConfig) CreateDevReleaseClients() (ImageDigestGetter, error) {
 	session, err := session.NewSession(&aws.Config{
 		Region: aws.String("us-west-2"),
@@ -45,9 +44,7 @@ func (r *ReleaseConfig) CreateDevReleaseClients() (ImageDigestGetter, error) {
 	}, nil
 }
 
-// Function to create clients for production release
 func (r *ReleaseConfig) CreateProdReleaseClients() (ImageDigestGetter, error) {
-	// Session for eks-d-artifact-prod-iad
 	session, err := session.NewSessionWithOptions(session.Options{
 		Config: aws.Config{
 			Region: aws.String("us-east-1"),
@@ -57,7 +54,6 @@ func (r *ReleaseConfig) CreateProdReleaseClients() (ImageDigestGetter, error) {
 	if err != nil {
 		return nil, errors.Cause(err)
 	}
-	// Create release ECR Public client
 	ecrPublicClient := ecrpublic.New(session)
 	return func(repository, tag string) (string, error) {
 		output, err := ecrPublicClient.DescribeImages(&ecrpublic.DescribeImagesInput{
