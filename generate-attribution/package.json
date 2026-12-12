@@ -5,6 +5,6 @@
     "follow-redirects": "^1.16.0",
     "glob": "^8.1.0",
     "glob-promise": "^6.0.5",
-    "node-html-parser": "^6.1.10"
+    "node-html-parser": "^9.0.20"
   }
 }
