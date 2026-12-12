@@ -45,3 +45,13 @@ func TestUpdateImageDigests(t *testing.T) {
 		t.Errorf("csi digest = %q, want skipped", csi.ImageDigest)
 	}
 }
+
+func TestParsePrivateRegistry(t *testing.T) {
+	registryId, region, err := parsePrivateRegistry("123456789012.dkr.ecr.us-west-2.amazonaws.com")
+	if err != nil || registryId != "123456789012" || region != "us-west-2" {
+		t.Errorf("got %q %q %v", registryId, region, err)
+	}
+	if _, _, err := parsePrivateRegistry("public.ecr.aws/eks-distro"); err == nil {
+		t.Error("want error for public registry")
+	}
+}

@@ -15,6 +15,8 @@
 package pkg
 
 import (
+	"strings"
+
 	"github.com/aws/aws-sdk-go/aws"
 	"github.com/aws/aws-sdk-go/aws/session"
 	"github.com/aws/aws-sdk-go/service/ecr"
@@ -25,8 +27,12 @@ import (
 type ImageDigestGetter func(repository, tag string) (string, error)
 
 func (r *ReleaseConfig) CreateDevReleaseClients() (ImageDigestGetter, error) {
+	registryId, region, err := parsePrivateRegistry(r.ContainerImageRepository)
+	if err != nil {
+		return nil, err
+	}
 	session, err := session.NewSession(&aws.Config{
-		Region: aws.String("us-west-2"),
+		Region: aws.String(region),
 	})
 	if err != nil {
 		return nil, errors.Cause(err)
@@ -35,6 +41,7 @@ func (r *ReleaseConfig) CreateDevReleaseClients() (ImageDigestGetter, error) {
 	return func(repository, tag string) (string, error) {
 		output, err := ecrClient.DescribeImages(&ecr.DescribeImagesInput{
 			ImageIds:       []*ecr.ImageIdentifier{{ImageTag: aws.String(tag)}},
+			RegistryId:     aws.String(registryId),
 			RepositoryName: aws.String(repository),
 		})
 		if err != nil {
@@ -65,4 +72,12 @@ func (r *ReleaseConfig) CreateProdReleaseClients() (ImageDigestGetter, error) {
 		}
 		return *output.ImageDetails[0].ImageDigest, nil
 	}, nil
+}
+
+func parsePrivateRegistry(registry string) (string, string, error) {
+	parts := strings.Split(registry, ".")
+	if len(parts) != 6 || parts[1] != "dkr" || parts[2] != "ecr" || parts[4] != "amazonaws" || parts[5] != "com" {
+		return "", "", errors.Errorf("image repository %q is not a private ECR registry", registry)
+	}
+	return parts[0], parts[3], nil
 }
