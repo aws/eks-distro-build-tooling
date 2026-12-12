@@ -17,28 +17,36 @@ package pkg
 import (
 	"github.com/aws/aws-sdk-go/aws"
 	"github.com/aws/aws-sdk-go/aws/session"
+	"github.com/aws/aws-sdk-go/service/ecr"
 	"github.com/aws/aws-sdk-go/service/ecrpublic"
 	"github.com/pkg/errors"
 )
 
+type ImageDigestGetter func(repository, tag string) (string, error)
+
 // Function to create release clients for dev release
-func (r *ReleaseConfig) CreateDevReleaseClients() (*ecrpublic.ECRPublic, error) {
-	// IAD session for eks-d-build-prod-pdx
+func (r *ReleaseConfig) CreateDevReleaseClients() (ImageDigestGetter, error) {
 	session, err := session.NewSession(&aws.Config{
-		Region: aws.String("us-east-1"),
+		Region: aws.String("us-west-2"),
 	})
 	if err != nil {
 		return nil, errors.Cause(err)
 	}
-
-	// Create release ECR Public client
-	ecrPublicClient := ecrpublic.New(session)
-
-	return ecrPublicClient, nil
+	ecrClient := ecr.New(session)
+	return func(repository, tag string) (string, error) {
+		output, err := ecrClient.DescribeImages(&ecr.DescribeImagesInput{
+			ImageIds:       []*ecr.ImageIdentifier{{ImageTag: aws.String(tag)}},
+			RepositoryName: aws.String(repository),
+		})
+		if err != nil {
+			return "", errors.Cause(err)
+		}
+		return *output.ImageDetails[0].ImageDigest, nil
+	}, nil
 }
 
 // Function to create clients for production release
-func (r *ReleaseConfig) CreateProdReleaseClients() (*ecrpublic.ECRPublic, error) {
+func (r *ReleaseConfig) CreateProdReleaseClients() (ImageDigestGetter, error) {
 	// Session for eks-d-artifact-prod-iad
 	session, err := session.NewSessionWithOptions(session.Options{
 		Config: aws.Config{
@@ -49,9 +57,16 @@ func (r *ReleaseConfig) CreateProdReleaseClients() (*ecrpublic.ECRPublic, error)
 	if err != nil {
 		return nil, errors.Cause(err)
 	}
-
 	// Create release ECR Public client
 	ecrPublicClient := ecrpublic.New(session)
-
-	return ecrPublicClient, nil
+	return func(repository, tag string) (string, error) {
+		output, err := ecrPublicClient.DescribeImages(&ecrpublic.DescribeImagesInput{
+			ImageIds:       []*ecrpublic.ImageIdentifier{{ImageTag: aws.String(tag)}},
+			RepositoryName: aws.String(repository),
+		})
+		if err != nil {
+			return "", errors.Cause(err)
+		}
+		return *output.ImageDetails[0].ImageDigest, nil
+	}, nil
 }

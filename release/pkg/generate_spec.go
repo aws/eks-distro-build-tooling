@@ -19,8 +19,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/aws/aws-sdk-go/aws"
-	"github.com/aws/aws-sdk-go/service/ecrpublic"
 	distrov1alpha1 "github.com/aws/eks-distro-build-tooling/release/api/v1alpha1"
 	"github.com/pkg/errors"
 )
@@ -76,7 +74,7 @@ func (r *ReleaseConfig) UpdateReleaseStatus(release *distrov1alpha1.Release, com
 	return nil
 }
 
-func UpdateImageDigests(ecrPublicClient *ecrpublic.ECRPublic, r *ReleaseConfig, componentsTable map[string]*distrov1alpha1.Component) error {
+func UpdateImageDigests(getImageDigest ImageDigestGetter, r *ReleaseConfig, componentsTable map[string]*distrov1alpha1.Component) error {
 	for _, component := range componentsTable {
 		componentDer := *component
 		assets := componentDer.Assets
@@ -86,27 +84,13 @@ func UpdateImageDigests(ecrPublicClient *ecrpublic.ECRPublic, r *ReleaseConfig, 
 				if strings.Contains(asset.Image.URI, "public.ecr.aws/csi-components/") {
 					continue
 				}
-				var imageTag string
 				releaseUriSplit := strings.Split(asset.Image.URI, ":")
 				repoName := strings.Replace(releaseUriSplit[0], r.ContainerImageRepository+"/", "", -1)
-				imageTag = releaseUriSplit[1]
-				describeImagesOutput, err := ecrPublicClient.DescribeImages(
-					&ecrpublic.DescribeImagesInput{
-						ImageIds: []*ecrpublic.ImageIdentifier{
-							{
-								ImageTag: aws.String(imageTag),
-							},
-						},
-						RepositoryName: aws.String(repoName),
-					},
-				)
+				imageDigest, err := getImageDigest(repoName, releaseUriSplit[1])
 				if err != nil {
-					return errors.Cause(err)
+					return err
 				}
-
-				imageDigest := describeImagesOutput.ImageDetails[0].ImageDigest
-
-				asset.Image.ImageDigest = *imageDigest
+				asset.Image.ImageDigest = imageDigest
 			}
 		}
 	}
