@@ -20,7 +20,6 @@ import (
 	"sigs.k8s.io/yaml"
 	"time"
 
-	"github.com/aws/aws-sdk-go/service/ecrpublic"
 	distrov1alpha1 "github.com/aws/eks-distro-build-tooling/release/api/v1alpha1"
 	"github.com/aws/eks-distro-build-tooling/release/pkg"
 	"github.com/spf13/cobra"
@@ -45,7 +44,7 @@ var releaseCmd = &cobra.Command{
 		devRelease := viper.GetBool("dev-release")
 		artifactDir := fmt.Sprintf("kubernetes-%s/releases/%d/artifacts/", releaseBranch, releaseNumber)
 
-		var ecrPublicClient *ecrpublic.ECRPublic
+		var getImageDigest pkg.ImageDigestGetter
 		releaseConfig := &pkg.ReleaseConfig{
 			ContainerImageRepository: imageRepository,
 			BuildRepoSource:          sourceDir,
@@ -69,7 +68,7 @@ var releaseCmd = &cobra.Command{
 				fmt.Printf("Error creating clients: %v\n", err)
 				os.Exit(1)
 			}
-			ecrPublicClient = client
+			getImageDigest = client
 			cdnURL, err = buildDevS3URL()
 			if err != nil {
 				fmt.Printf("Error building dev s3 url: %v\n", err)
@@ -81,7 +80,7 @@ var releaseCmd = &cobra.Command{
 				fmt.Printf("Error creating clients: %v\n", err)
 				os.Exit(1)
 			}
-			ecrPublicClient = client
+			getImageDigest = client
 		}
 		releaseConfig.ArtifactURL = cdnURL
 
@@ -91,7 +90,7 @@ var releaseCmd = &cobra.Command{
 			os.Exit(1)
 		}
 
-		err = pkg.UpdateImageDigests(ecrPublicClient, releaseConfig, componentsTable)
+		err = pkg.UpdateImageDigests(getImageDigest, releaseConfig, componentsTable)
 		if err != nil {
 			fmt.Printf("Error updating image digests: %+v\n", err)
 			os.Exit(1)

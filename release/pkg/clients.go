@@ -15,31 +15,43 @@
 package pkg
 
 import (
+	"strings"
+
 	"github.com/aws/aws-sdk-go/aws"
 	"github.com/aws/aws-sdk-go/aws/session"
+	"github.com/aws/aws-sdk-go/service/ecr"
 	"github.com/aws/aws-sdk-go/service/ecrpublic"
 	"github.com/pkg/errors"
 )
 
-// Function to create release clients for dev release
-func (r *ReleaseConfig) CreateDevReleaseClients() (*ecrpublic.ECRPublic, error) {
-	// IAD session for eks-d-build-prod-pdx
+type ImageDigestGetter func(repository, tag string) (string, error)
+
+func (r *ReleaseConfig) CreateDevReleaseClients() (ImageDigestGetter, error) {
+	registryId, region, err := parsePrivateRegistry(r.ContainerImageRepository)
+	if err != nil {
+		return nil, err
+	}
 	session, err := session.NewSession(&aws.Config{
-		Region: aws.String("us-east-1"),
+		Region: aws.String(region),
 	})
 	if err != nil {
 		return nil, errors.Cause(err)
 	}
-
-	// Create release ECR Public client
-	ecrPublicClient := ecrpublic.New(session)
-
-	return ecrPublicClient, nil
+	ecrClient := ecr.New(session)
+	return func(repository, tag string) (string, error) {
+		output, err := ecrClient.DescribeImages(&ecr.DescribeImagesInput{
+			ImageIds:       []*ecr.ImageIdentifier{{ImageTag: aws.String(tag)}},
+			RegistryId:     aws.String(registryId),
+			RepositoryName: aws.String(repository),
+		})
+		if err != nil {
+			return "", errors.Cause(err)
+		}
+		return *output.ImageDetails[0].ImageDigest, nil
+	}, nil
 }
 
-// Function to create clients for production release
-func (r *ReleaseConfig) CreateProdReleaseClients() (*ecrpublic.ECRPublic, error) {
-	// Session for eks-d-artifact-prod-iad
+func (r *ReleaseConfig) CreateProdReleaseClients() (ImageDigestGetter, error) {
 	session, err := session.NewSessionWithOptions(session.Options{
 		Config: aws.Config{
 			Region: aws.String("us-east-1"),
@@ -49,9 +61,23 @@ func (r *ReleaseConfig) CreateProdReleaseClients() (*ecrpublic.ECRPublic, error)
 	if err != nil {
 		return nil, errors.Cause(err)
 	}
-
-	// Create release ECR Public client
 	ecrPublicClient := ecrpublic.New(session)
+	return func(repository, tag string) (string, error) {
+		output, err := ecrPublicClient.DescribeImages(&ecrpublic.DescribeImagesInput{
+			ImageIds:       []*ecrpublic.ImageIdentifier{{ImageTag: aws.String(tag)}},
+			RepositoryName: aws.String(repository),
+		})
+		if err != nil {
+			return "", errors.Cause(err)
+		}
+		return *output.ImageDetails[0].ImageDigest, nil
+	}, nil
+}
 
-	return ecrPublicClient, nil
+func parsePrivateRegistry(registry string) (string, string, error) {
+	parts := strings.Split(registry, ".")
+	if len(parts) != 6 || parts[1] != "dkr" || parts[2] != "ecr" || parts[4] != "amazonaws" || parts[5] != "com" {
+		return "", "", errors.Errorf("image repository %q is not a private ECR registry", registry)
+	}
+	return parts[0], parts[3], nil
 }
