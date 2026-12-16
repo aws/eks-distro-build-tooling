@@ -57,24 +57,24 @@ ingress:
 
 crier:
   scrape_metrics: false
-  image: public.ecr.aws/eks-distro-build-tooling/prow-crier:v20261130-d4b241491
+  image: public.ecr.aws/eks-distro-build-tooling/prow-crier:v20261214-b8e11f064
   serviceAccount:
     create: false
 
 deck:
   scrape_metrics: false
-  image: public.ecr.aws/eks-distro-build-tooling/prow-deck:v20261130-d4b241491
+  image: public.ecr.aws/eks-distro-build-tooling/prow-deck:v20261214-b8e11f064
   serviceAccount:
     create: false
 
 ghproxy:
   scrape_metrics: false
-  image: public.ecr.aws/eks-distro-build-tooling/prow-ghproxy:v20261130-d4b241491
+  image: public.ecr.aws/eks-distro-build-tooling/prow-ghproxy:v20261214-b8e11f064
   volumeSize: 100
 
 hook:
   scrape_metrics: false
-  image: public.ecr.aws/eks-distro-build-tooling/prow-hook:v20261130-d4b241491
+  image: public.ecr.aws/eks-distro-build-tooling/prow-hook:v20261214-b8e11f064
   service:
     type: 'LoadBalancer'
   serviceAccount:
@@ -82,30 +82,30 @@ hook:
 
 horologium:
   scrape_metrics: false
-  image: public.ecr.aws/eks-distro-build-tooling/prow-horologium:v20261130-d4b241491
+  image: public.ecr.aws/eks-distro-build-tooling/prow-horologium:v20261214-b8e11f064
   serviceAccount:
     create: false
 
 prowControllerManager:
   scrape_metrics: false
-  image: public.ecr.aws/eks-distro-build-tooling/prow-controller-manager:v20261130-d4b241491
+  image: public.ecr.aws/eks-distro-build-tooling/prow-controller-manager:v20261214-b8e11f064
   serviceAccount:
     create: false
 
 sinker:
   scrape_metrics: false
-  image: public.ecr.aws/eks-distro-build-tooling/prow-sinker:v20261130-d4b241491
+  image: public.ecr.aws/eks-distro-build-tooling/prow-sinker:v20261214-b8e11f064
   serviceAccount:
     create: false
 
 statusreconciler:
-  image: public.ecr.aws/eks-distro-build-tooling/prow-statusreconciler:v20261130-d4b241491
+  image: public.ecr.aws/eks-distro-build-tooling/prow-statusreconciler:v20261214-b8e11f064
   serviceAccount:
     create: false
 
 tide:
   scrape_metrics: false
-  image: public.ecr.aws/eks-distro-build-tooling/prow-tide:v20261130-d4b241491
+  image: public.ecr.aws/eks-distro-build-tooling/prow-tide:v20261214-b8e11f064
   serviceAccount:
     create: false
 
@@ -124,10 +124,10 @@ s3Credentials:
     create: true
 
 utility_images:
-  clonerefs: public.ecr.aws/eks-distro-build-tooling/prow-clonerefs:v20261130-d4b241491
-  entrypoint: public.ecr.aws/eks-distro-build-tooling/prow-entrypoint:v20261130-d4b241491
-  initupload: public.ecr.aws/eks-distro-build-tooling/prow-initupload:v20261130-d4b241491
-  sidecar: public.ecr.aws/eks-distro-build-tooling/prow-sidecar:v20261130-d4b241491
+  clonerefs: public.ecr.aws/eks-distro-build-tooling/prow-clonerefs:v20261214-b8e11f064
+  entrypoint: public.ecr.aws/eks-distro-build-tooling/prow-entrypoint:v20261214-b8e11f064
+  initupload: public.ecr.aws/eks-distro-build-tooling/prow-initupload:v20261214-b8e11f064
+  sidecar: public.ecr.aws/eks-distro-build-tooling/prow-sidecar:v20261214-b8e11f064
 awsIamAuthenticator:
   image: public.ecr.aws/eks-distro/kubernetes-sigs/aws-iam-authenticator:v0.5.7-eks-1-21-12
 
@@ -197,7 +197,7 @@ plugins:
 
 cherrypicker:
   serviceName: cherrypicker
-  image: public.ecr.aws/eks-distro-build-tooling/prow-cherrypicker:v20261130-d4b241491
+  image: public.ecr.aws/eks-distro-build-tooling/prow-cherrypicker:v20261214-b8e11f064
 eksdistroopstool:
   serviceName: eksdistroopstool
   image:  public.ecr.aws/eks-distro-build-tooling/eks-distro-ops-tool:9
