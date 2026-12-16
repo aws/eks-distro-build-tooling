@@ -23,7 +23,7 @@
 -rw-r--r--       9B /etc/host.conf
 -rw-r--r--     158B /etc/hosts
 -rw-r--r--     943B /etc/inputrc
--rw-r--r--   3.8KiB /etc/ld.so.cache
+-rw-r--r--   3.9KiB /etc/ld.so.cache
 -rw-r--r--      28B /etc/ld.so.conf
 -rw-r--r--      15B /etc/libibverbs.d/bnxt_re.driver
 -rw-r--r--      13B /etc/libibverbs.d/cxgb4.driver
@@ -31,6 +31,7 @@
 -rw-r--r--      13B /etc/libibverbs.d/erdma.driver
 -rw-r--r--      17B /etc/libibverbs.d/hfi1verbs.driver
 -rw-r--r--      11B /etc/libibverbs.d/hns.driver
+-rw-r--r--      13B /etc/libibverbs.d/ionic.driver
 -rw-r--r--      18B /etc/libibverbs.d/ipathverbs.driver
 -rw-r--r--      13B /etc/libibverbs.d/irdma.driver
 -rw-r--r--      12B /etc/libibverbs.d/mana.driver
@@ -314,44 +315,45 @@
 -rwxr-xr-x    16KiB /usr/lib64/libBrokenLocale.so.1
 -rwxr-xr-x    24KiB /usr/lib64/libSegFault.so
 -rwxr-xr-x    16KiB /usr/lib64/libanl.so.1
+-rwxr-xr-x    56KiB /usr/lib64/libbnxt_re.so.1.1.66.0
 -rwxr-xr-x   2.5MiB /usr/lib64/libc.so.6
 -rwxr-xr-x    58KiB /usr/lib64/libc_malloc_debug.so.0
 -rwxr-xr-x    52KiB /usr/lib64/libcap.so.2.73
 -rwxr-xr-x   6.0MiB /usr/lib64/libcrypto.so.3.5.8
 -rwxr-xr-x    16KiB /usr/lib64/libdl.so.2
 -rwxr-xr-x   151KiB /usr/lib64/libebtc.so.0.0.0
--rwxr-xr-x    49KiB /usr/lib64/libefa.so.1.2.48.0
+-rwxr-xr-x    65KiB /usr/lib64/libefa.so.1.7.66.0
 -rwxr-xr-x    75KiB /usr/lib64/libform.so.6.6
 -rwxr-xr-x    83KiB /usr/lib64/libformw.so.6.6
 -rwxr-xr-x   187KiB /usr/lib64/libgcc_s-14-20250110.so.1
 -rwxr-xr-x   684KiB /usr/lib64/libgmp.so.10.4.1
 -rwxr-xr-x    53KiB /usr/lib64/libhistory.so.8.1
--rwxr-xr-x   140KiB /usr/lib64/libibverbs.so.1.14.48.0
--rwxr-xr-x    40KiB /usr/lib64/libibverbs/libbnxt_re-rdmav34.so
--rwxr-xr-x    49KiB /usr/lib64/libibverbs/libcxgb4-rdmav34.so
--rwxr-xr-x    28KiB /usr/lib64/libibverbs/liberdma-rdmav34.so
--rwxr-xr-x    28KiB /usr/lib64/libibverbs/libhfi1verbs-rdmav34.so
--rwxr-xr-x    57KiB /usr/lib64/libibverbs/libhns-rdmav34.so
--rwxr-xr-x    28KiB /usr/lib64/libibverbs/libipathverbs-rdmav34.so
--rwxr-xr-x    45KiB /usr/lib64/libibverbs/libirdma-rdmav34.so
--rwxr-xr-x    44KiB /usr/lib64/libibverbs/libmthca-rdmav34.so
--rwxr-xr-x    36KiB /usr/lib64/libibverbs/libocrdma-rdmav34.so
--rwxr-xr-x    53KiB /usr/lib64/libibverbs/libqedr-rdmav34.so
--rwxr-xr-x    37KiB /usr/lib64/libibverbs/librxe-rdmav34.so
--rwxr-xr-x    32KiB /usr/lib64/libibverbs/libsiw-rdmav34.so
--rwxr-xr-x    28KiB /usr/lib64/libibverbs/libvmw_pvrdma-rdmav34.so
+-rwxr-xr-x    61KiB /usr/lib64/libhns.so.1.0.66.0
+-rwxr-xr-x   156KiB /usr/lib64/libibverbs.so.1.19.66.0
+-rwxr-xr-x    48KiB /usr/lib64/libibverbs/libcxgb4-rdmav65.so
+-rwxr-xr-x    28KiB /usr/lib64/libibverbs/liberdma-rdmav65.so
+-rwxr-xr-x    28KiB /usr/lib64/libibverbs/libhfi1verbs-rdmav65.so
+-rwxr-xr-x    28KiB /usr/lib64/libibverbs/libipathverbs-rdmav65.so
+-rwxr-xr-x    52KiB /usr/lib64/libibverbs/libirdma-rdmav65.so
+-rwxr-xr-x    44KiB /usr/lib64/libibverbs/libmthca-rdmav65.so
+-rwxr-xr-x    36KiB /usr/lib64/libibverbs/libocrdma-rdmav65.so
+-rwxr-xr-x    52KiB /usr/lib64/libibverbs/libqedr-rdmav65.so
+-rwxr-xr-x    36KiB /usr/lib64/libibverbs/librxe-rdmav65.so
+-rwxr-xr-x    32KiB /usr/lib64/libibverbs/libsiw-rdmav65.so
+-rwxr-xr-x    28KiB /usr/lib64/libibverbs/libvmw_pvrdma-rdmav65.so
+-rwxr-xr-x    61KiB /usr/lib64/libionic.so.1.1.66.0
 -rwxr-xr-x    37KiB /usr/lib64/libip4tc.so.2.0.0
 -rwxr-xr-x    37KiB /usr/lib64/libip6tc.so.2.0.0
 -rwxr-xr-x   206KiB /usr/lib64/libipset.so.13.2.0
 -rwxr-xr-x    62KiB /usr/lib64/libjansson.so.4.14.0
 -rwxr-xr-x   175KiB /usr/lib64/liblzma.so.5.2.5
 -rwxr-xr-x   891KiB /usr/lib64/libm.so.6
--rwxr-xr-x    33KiB /usr/lib64/libmana.so.1.0.48.0
+-rwxr-xr-x    48KiB /usr/lib64/libmana.so.1.1.66.0
 -rwxr-xr-x    20KiB /usr/lib64/libmemusage.so
 -rwxr-xr-x    41KiB /usr/lib64/libmenu.so.6.6
 -rwxr-xr-x    41KiB /usr/lib64/libmenuw.so.6.6
--rwxr-xr-x    57KiB /usr/lib64/libmlx4.so.1.0.48.0
--rwxr-xr-x   476KiB /usr/lib64/libmlx5.so.1.24.48.0
+-rwxr-xr-x    57KiB /usr/lib64/libmlx4.so.1.0.66.0
+-rwxr-xr-x   483KiB /usr/lib64/libmlx5.so.1.27.66.0
 -rwxr-xr-x    28KiB /usr/lib64/libmnl.so.0.2.0
 -rwxr-xr-x   174KiB /usr/lib64/libmvec.so.1
 -rwxr-xr-x   184KiB /usr/lib64/libncurses.so.6.6
@@ -2419,7 +2421,7 @@
 -rw-r--r--    18KiB /usr/share/zoneinfo/zone1970.tab
 -rw-r--r--       0B /var/cache/dnf/clean_command.lock
 -rw-r--r--       2B /var/cache/dnf/expired_repos.json
--rw-------   4.9KiB /var/cache/ldconfig/aux-cache
+-rw-------   5.1KiB /var/cache/ldconfig/aux-cache
 -rw-r--r--     584B /var/lib/alternatives/arptables
 -rw-r--r--     412B /var/lib/alternatives/ebtables
 -rw-r--r--     297B /var/lib/alternatives/ip6tables
@@ -2740,31 +2742,37 @@ lrwxrwxrwx       7B /usr/lib/debug/lib usr/lib
 lrwxrwxrwx       9B /usr/lib/debug/lib64 usr/lib64
 lrwxrwxrwx       8B /usr/lib/debug/sbin usr/sbin
 lrwxrwxrwx      22B /usr/lib64/.libgmp.so.10.hmac .libgmp.so.10.4.1.hmac
+lrwxrwxrwx      22B /usr/lib64/libbnxt_re.so.1 libbnxt_re.so.1.1.66.0
 lrwxrwxrwx      14B /usr/lib64/libcap.so.2 libcap.so.2.73
 lrwxrwxrwx      18B /usr/lib64/libcrypto.so.3 libcrypto.so.3.5.8
 lrwxrwxrwx      16B /usr/lib64/libebtc.so libebtc.so.0.0.0
 lrwxrwxrwx      16B /usr/lib64/libebtc.so.0 libebtc.so.0.0.0
-lrwxrwxrwx      18B /usr/lib64/libefa.so.1 libefa.so.1.2.48.0
+lrwxrwxrwx      18B /usr/lib64/libefa.so.1 libefa.so.1.7.66.0
 lrwxrwxrwx      14B /usr/lib64/libform.so.6 libform.so.6.6
 lrwxrwxrwx      15B /usr/lib64/libformw.so.6 libformw.so.6.6
 lrwxrwxrwx      25B /usr/lib64/libgcc_s.so.1 libgcc_s-14-20250110.so.1
 lrwxrwxrwx      16B /usr/lib64/libgmp.so.10 libgmp.so.10.4.1
 lrwxrwxrwx      17B /usr/lib64/libhistory.so.8 libhistory.so.8.1
-lrwxrwxrwx      23B /usr/lib64/libibverbs.so.1 libibverbs.so.1.14.48.0
-lrwxrwxrwx      21B /usr/lib64/libibverbs/libefa-rdmav34.so ../libefa.so.1.2.48.0
-lrwxrwxrwx      22B /usr/lib64/libibverbs/libmana-rdmav34.so ../libmana.so.1.0.48.0
-lrwxrwxrwx      22B /usr/lib64/libibverbs/libmlx4-rdmav34.so ../libmlx4.so.1.0.48.0
-lrwxrwxrwx      23B /usr/lib64/libibverbs/libmlx5-rdmav34.so ../libmlx5.so.1.24.48.0
+lrwxrwxrwx      18B /usr/lib64/libhns.so.1 libhns.so.1.0.66.0
+lrwxrwxrwx      23B /usr/lib64/libibverbs.so.1 libibverbs.so.1.19.66.0
+lrwxrwxrwx      25B /usr/lib64/libibverbs/libbnxt_re-rdmav65.so ../libbnxt_re.so.1.1.66.0
+lrwxrwxrwx      21B /usr/lib64/libibverbs/libefa-rdmav65.so ../libefa.so.1.7.66.0
+lrwxrwxrwx      21B /usr/lib64/libibverbs/libhns-rdmav65.so ../libhns.so.1.0.66.0
+lrwxrwxrwx      23B /usr/lib64/libibverbs/libionic-rdmav65.so ../libionic.so.1.1.66.0
+lrwxrwxrwx      22B /usr/lib64/libibverbs/libmana-rdmav65.so ../libmana.so.1.1.66.0
+lrwxrwxrwx      22B /usr/lib64/libibverbs/libmlx4-rdmav65.so ../libmlx4.so.1.0.66.0
+lrwxrwxrwx      23B /usr/lib64/libibverbs/libmlx5-rdmav65.so ../libmlx5.so.1.27.66.0
+lrwxrwxrwx      20B /usr/lib64/libionic.so.1 libionic.so.1.1.66.0
 lrwxrwxrwx      17B /usr/lib64/libip4tc.so.2 libip4tc.so.2.0.0
 lrwxrwxrwx      17B /usr/lib64/libip6tc.so.2 libip6tc.so.2.0.0
 lrwxrwxrwx      18B /usr/lib64/libipset.so.13 libipset.so.13.2.0
 lrwxrwxrwx      20B /usr/lib64/libjansson.so.4 libjansson.so.4.14.0
 lrwxrwxrwx      16B /usr/lib64/liblzma.so.5 liblzma.so.5.2.5
-lrwxrwxrwx      19B /usr/lib64/libmana.so.1 libmana.so.1.0.48.0
+lrwxrwxrwx      19B /usr/lib64/libmana.so.1 libmana.so.1.1.66.0
 lrwxrwxrwx      14B /usr/lib64/libmenu.so.6 libmenu.so.6.6
 lrwxrwxrwx      15B /usr/lib64/libmenuw.so.6 libmenuw.so.6.6
-lrwxrwxrwx      19B /usr/lib64/libmlx4.so.1 libmlx4.so.1.0.48.0
-lrwxrwxrwx      20B /usr/lib64/libmlx5.so.1 libmlx5.so.1.24.48.0
+lrwxrwxrwx      19B /usr/lib64/libmlx4.so.1 libmlx4.so.1.0.66.0
+lrwxrwxrwx      20B /usr/lib64/libmlx5.so.1 libmlx5.so.1.27.66.0
 lrwxrwxrwx      15B /usr/lib64/libmnl.so.0 libmnl.so.0.2.0
 lrwxrwxrwx      17B /usr/lib64/libncurses.so.6 libncurses.so.6.6
 lrwxrwxrwx      18B /usr/lib64/libncursesw.so.6 libncursesw.so.6.6
