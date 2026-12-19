@@ -23,7 +23,8 @@ UPSTREAM_IMAGE="$2"
 METADATA_FILE="$3"
 
 IMAGE_REPO_NAME="${IMAGE%:*}"
-UPSTREAM_REPO_NAME="${UPSTREAM_IMAGE%:*}"
+UPSTREAM_REPO_NAME="${UPSTREAM_IMAGE%@*}"
+UPSTREAM_REPO_NAME="${UPSTREAM_REPO_NAME%:*}"
 WORK_DIR="$(mktemp -d)"
 trap 'rm -rf "${WORK_DIR}"' EXIT
 
@@ -34,12 +35,13 @@ docker buildx imagetools inspect --raw "${LINUX_INDEX}" > "${WORK_DIR}/linux-ind
 
 WINDOWS_REFS=$(jq -r --arg repo "${UPSTREAM_REPO_NAME}" '.manifests[] | select(.platform.os == "windows") | "\($repo)@\(.digest)"' "${WORK_DIR}/upstream-index.json")
 if [ -z "${WINDOWS_REFS}" ]; then
-  echo "No windows manifests found in ${UPSTREAM_IMAGE}"
-  exit 1
+  echo "No windows manifests found in ${UPSTREAM_IMAGE}, tagging the linux index"
+  docker buildx imagetools create -t "${IMAGE}" "${LINUX_INDEX}"
+  exit 0
 fi
 
 # Copy the unchanged upstream windows manifests into the target repo.
-docker buildx imagetools create -t "${IMAGE}" "${LINUX_INDEX}" ${WINDOWS_REFS}
+docker buildx imagetools create -t "${IMAGE}-build" "${LINUX_INDEX}" ${WINDOWS_REFS}
 
 # buildx drops os.version for single-manifest sources, so rewrite the index from descriptors that carry the upstream platform.
 # mediaType is removed because buildx segfaults when it is set, matching eks-distro-base/create_windows_manifest.sh.
