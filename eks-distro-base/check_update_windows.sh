@@ -37,10 +37,17 @@ function retry() {
             >&2 echo "Command failed. Attempt $n/$max:"
             sleep $delay;
             else
-            fail "The command has failed after $n attempts."
+            >&2 echo "The command has failed after $n attempts."
+            return 1
             fi
         }
     done
+}
+
+function fail_check() {
+    >&2 echo "$1"
+    echo "error" > ./check-update/${NAME_FOR_TAG_FILE}
+    exit 1
 }
 
 
@@ -61,7 +68,7 @@ WINDOWS_VERSION="${NAME_FOR_TAG_FILE##*-}"
 # Read the OCI annotations from the published image manifest to get the upstream
 # digests that were recorded at build time. Compare them against what the upstream
 # tags currently resolve to. If they differ, Microsoft pushed a new image.
-PUBLISHED_MANIFEST=$(retry docker buildx imagetools inspect --raw $BASE_IMAGE:$BASE_IMAGE_TAG)
+PUBLISHED_MANIFEST=$(retry docker buildx imagetools inspect --raw $BASE_IMAGE:$BASE_IMAGE_TAG) || fail_check "Could not inspect $BASE_IMAGE:$BASE_IMAGE_TAG"
 
 # Get the manifest entry for the windows/amd64 platform (skip attestation manifests)
 WINDOWS_MANIFEST_DIGEST=$(jq -r '.manifests[] | select(.platform.os == "windows" and .platform.architecture == "amd64") | .digest' <<< "$PUBLISHED_MANIFEST" | head -1)
@@ -73,7 +80,7 @@ if [ -z "$WINDOWS_MANIFEST_DIGEST" ] || [ "$WINDOWS_MANIFEST_DIGEST" = "null" ];
 fi
 
 # Inspect the individual manifest to get annotations
-IMAGE_MANIFEST=$(retry docker buildx imagetools inspect --raw $BASE_IMAGE:$BASE_IMAGE_TAG@$WINDOWS_MANIFEST_DIGEST)
+IMAGE_MANIFEST=$(retry docker buildx imagetools inspect --raw $BASE_IMAGE:$BASE_IMAGE_TAG@$WINDOWS_MANIFEST_DIGEST) || fail_check "Could not inspect $BASE_IMAGE:$BASE_IMAGE_TAG@$WINDOWS_MANIFEST_DIGEST"
 
 STORED_NANOSERVER_DIGEST=$(jq -r '.annotations."org.opencontainers.image.base.digest" // empty' <<< "$IMAGE_MANIFEST")
 STORED_SERVERCORE_DIGEST=$(jq -r '.annotations."com.amazonaws.eks.servercore.digest" // empty' <<< "$IMAGE_MANIFEST")
@@ -86,9 +93,13 @@ fi
 
 # Get current upstream digests
 CURRENT_NANOSERVER_DIGEST=$(retry docker buildx imagetools inspect --raw $WINDOWS_IMAGE_REGISTRY/$WINDOWS_BASE_IMAGE_NAME:$WINDOWS_VERSION \
-    | jq -r '.manifests[] | select(.platform.architecture == "amd64") | .digest')
+    | jq -r '.manifests[] | select(.platform.architecture == "amd64") | .digest') || fail_check "Could not inspect $WINDOWS_IMAGE_REGISTRY/$WINDOWS_BASE_IMAGE_NAME:$WINDOWS_VERSION"
 CURRENT_SERVERCORE_DIGEST=$(retry docker buildx imagetools inspect --raw $WINDOWS_IMAGE_REGISTRY/$WINDOWS_ADDON_IMAGE_NAME:$WINDOWS_VERSION \
-    | jq -r '.manifests[] | select(.platform.architecture == "amd64") | .digest')
+    | jq -r '.manifests[] | select(.platform.architecture == "amd64") | .digest') || fail_check "Could not inspect $WINDOWS_IMAGE_REGISTRY/$WINDOWS_ADDON_IMAGE_NAME:$WINDOWS_VERSION"
+
+if [ -z "$CURRENT_NANOSERVER_DIGEST" ] || [ -z "$CURRENT_SERVERCORE_DIGEST" ]; then
+    fail_check "Could not find an amd64 manifest for $WINDOWS_VERSION in $WINDOWS_IMAGE_REGISTRY"
+fi
 
 echo "Stored nanoserver digest: $STORED_NANOSERVER_DIGEST" >&2
 echo "Current nanoserver digest: $CURRENT_NANOSERVER_DIGEST" >&2
