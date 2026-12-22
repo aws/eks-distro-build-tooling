@@ -1,3 +1,7 @@
 
 amazon-linux-repo-cdn.noarch
+expat.x86_64
+kernel6.18-headers.x86_64
+python3.14.x86_64
+python3.14-libs.x86_64
 system-release.noarch
