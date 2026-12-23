@@ -1,4 +1,5 @@
 
 amazon-linux-repo-cdn.noarch
-shadow-utils.x86_64
+expat.x86_64
+kernel6.18-headers.x86_64
 system-release.noarch
