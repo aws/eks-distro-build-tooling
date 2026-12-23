@@ -39,7 +39,7 @@ al2023:
   eks-distro-minimal-base-python-compiler-3.14-base: 3.14-2026-12-22-1797966082.2023
   eks-distro-minimal-base-python-compiler-3.14-yum: 3.14-yum-2026-12-22-1797966082.2023
   eks-distro-minimal-base-python-compiler-3.14-gcc: 3.14-gcc-2026-12-22-1797966082.2023
-  eks-distro-minimal-base-golang-compiler-1.26-base: 1.26-2026-12-22-1797966082.2023
+  eks-distro-minimal-base-golang-compiler-1.26-base: 1.26-2026-12-23-1798009285.2023
   eks-distro-minimal-base-golang-compiler-1.26-yum: 1.26-yum-2026-12-22-1797966082.2023
   eks-distro-minimal-base-golang-compiler-1.26-gcc: 1.26-gcc-2026-12-22-1797966082.2023
   eks-distro-minimal-base-golang-compiler-1.27-base: 1.27-2026-12-22-1797966082.2023
