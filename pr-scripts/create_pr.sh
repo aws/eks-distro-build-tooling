@@ -166,7 +166,7 @@ git commit -m "$COMMIT_MESSAGE"
 
 gh auth login --with-token </secrets/github-secrets/token
 
-PR_EXISTS=$(GH_PAGER='' gh pr list --json number -H "${PR_BRANCH}")
+PR_EXISTS=$(GH_PAGER='' gh pr list --json number,author,headRepositoryOwner -H "${PR_BRANCH}" --jq "[.[] | select(.author.login == \"${ORIGIN_ORG}\" and .headRepositoryOwner.login == \"${ORIGIN_ORG}\") | {number}]")
 if [ "$PR_EXISTS" != "[]" ] && git fetch "https://github.com/${ORIGIN_ORG}/${REPO}.git" "$PR_BRANCH" && git diff --quiet FETCH_HEAD HEAD -- $FILES_ADDED; then
   echo "Open PR on $PR_BRANCH already has these changes, skipping push"
   exit 0
