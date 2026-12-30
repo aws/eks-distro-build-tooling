@@ -37,7 +37,7 @@ cd ${SCRIPT_ROOT}/../../../${ORIGIN_ORG}/${REPO}
 
 gh auth login --with-token < /secrets/github-secrets/token
 
-PR_EXISTS=$(GH_PAGER='' gh pr list --json number -H "${PR_BRANCH}")
+PR_EXISTS=$(GH_PAGER='' gh pr list --json number,author,headRepositoryOwner -H "${PR_BRANCH}" --jq "[.[] | select(.author.login == \"${ORIGIN_ORG}\" and .headRepositoryOwner.login == \"${ORIGIN_ORG}\") | {number}]")
 if [ "$PR_EXISTS" != "[]" ]; then
     if [ "${ALLOW_OPEN_PR:-false}" = "true" ]; then
         if [ "${SEED_FROM_OPEN_PR:-false}" = "true" ]; then
