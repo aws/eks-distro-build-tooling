@@ -37,6 +37,8 @@ GOLANG_RELEASE_PERIODIC="check-upstream-golang-release"
 
 HELM_CHART_IMAGES_PERIODIC="check-upstream-helm-chart-images"
 
+E2E_TEST_IMAGES_PERIODIC="check-upstream-e2e-test-images"
+
 CHANGED_FILE="tag file(s)"
 CHANGED_COMPONENT="base image"
 if [[ $REPO =~ "prow-jobs" ]]; then
@@ -59,6 +61,10 @@ if [[ $JOB_NAME =~ $HELM_CHART_IMAGES_PERIODIC ]]; then
   CHANGED_FILE="helm chart IMAGE_TAG files"
   CHANGED_COMPONENT="helm chart images"
 fi
+if [[ $JOB_NAME =~ $E2E_TEST_IMAGES_PERIODIC ]]; then
+  CHANGED_FILE="e2e-test-images IMAGES"
+  CHANGED_COMPONENT="kubernetes e2e test image tags"
+fi
 
 if [ $REPO_OWNER = "aws" ]; then
   ORIGIN_ORG="eks-distro-pr-bot"
@@ -78,6 +84,8 @@ else
     PR_BODY_FILE=${SCRIPT_ROOT}/../pr-scripts/rebuild-minimal-images-pr-body
   elif [[ $JOB_NAME =~ $HELM_CHART_IMAGES_PERIODIC ]]; then
     PR_BODY_FILE=${SCRIPT_ROOT}/../pr-scripts/helm_chart_image_pr_body
+  elif [[ $JOB_NAME =~ $E2E_TEST_IMAGES_PERIODIC ]]; then
+    PR_BODY_FILE=${SCRIPT_ROOT}/../pr-scripts/e2e_test_images_pr_body
   else
     PR_BODY_FILE=${SCRIPT_ROOT}/../pr-scripts/eks_distro_base_other_repo_pr_body
     if [ $REPO = "eks-distro-build-tooling" ]; then
@@ -150,6 +158,11 @@ if [[ $JOB_NAME =~ $HELM_CHART_IMAGES_PERIODIC ]]; then
   cp -f ${SCRIPT_ROOT}/../projects/gomods/athens/IMAGE_TAG ./projects/gomods/athens/IMAGE_TAG
   cp -f ${SCRIPT_ROOT}/../projects/kubernetes-sigs/external-dns/IMAGE_TAG ./projects/kubernetes-sigs/external-dns/IMAGE_TAG
   git add ./projects/kubernetes/test-infra/IMAGE_TAG ./projects/gomods/athens/IMAGE_TAG ./projects/kubernetes-sigs/external-dns/IMAGE_TAG
+fi
+
+if [[ $JOB_NAME =~ $E2E_TEST_IMAGES_PERIODIC ]]; then
+  cp -f ${SCRIPT_ROOT}/../projects/kubernetes/e2e-test-images/IMAGES ./projects/kubernetes/e2e-test-images/IMAGES
+  git add ./projects/kubernetes/e2e-test-images/IMAGES
 fi
 
 FILES_ADDED=$(git diff --staged --name-only)

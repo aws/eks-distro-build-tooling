@@ -1,0 +1,1 @@
+This PR adds the agnhost, glibc-dns-testing and nginx tags that supported kubernetes branches (1.37+) and master now use to projects/kubernetes/e2e-test-images/IMAGES. Merging it triggers the e2e-test-images postsubmit to build and publish the new tags. Add the same tags to the EKSDataPlaneImagePromoter conformance images so the test-infra mirrors get them.
